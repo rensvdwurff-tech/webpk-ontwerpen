@@ -6,6 +6,13 @@
   var pagina = document.querySelector('.pagina');
   var $ = function (s, w) { return (w || document).querySelector(s); };
   var $$ = function (s, w) { return Array.prototype.slice.call((w || document).querySelectorAll(s)); };
+  // Autoplay betrouwbaar: altijd muted + playsinline; geeft de play-belofte terug (kan geweigerd worden, bv. bij energiebesparing)
+  function speel(v) {
+    if (!v) return Promise.resolve();
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    var p = v.play();
+    return p && p.catch ? p : Promise.resolve();
+  }
 
   /* ---------- Scroll: ondergrond onder de kop (44px), header klein na 8px, actiebalk na de eerste sectie, parallax ---------- */
   var kop = $('.site-kop');
@@ -82,12 +89,17 @@
   var heroKnop = $('.hero__pauze');
   if (heroKnop) {
     var heroVideo = $('.hero video');
-    heroKnop.addEventListener('click', function () {
-      var pauze = heroKnop.getAttribute('aria-pressed') !== 'true';
-      if (heroVideo) { if (pauze) heroVideo.pause(); else heroVideo.play(); }
+    var heroStaat = function (pauze) {
       heroKnop.setAttribute('aria-pressed', pauze ? 'true' : 'false');
       heroKnop.setAttribute('aria-label', pauze ? 'Video afspelen' : 'Video pauzeren');
       heroKnop.innerHTML = pauze ? SPEEL : PAUZE;
+    };
+    // geblokkeerd: de knop toont dan eerlijk 'afspelen'
+    speel(heroVideo).catch(function () { heroStaat(true); });
+    heroKnop.addEventListener('click', function () {
+      var pauze = heroKnop.getAttribute('aria-pressed') !== 'true';
+      if (heroVideo) { if (pauze) heroVideo.pause(); else speel(heroVideo).catch(function () {}); }
+      heroStaat(pauze);
     });
   }
 
@@ -144,7 +156,7 @@
       stappen.forEach(function (s, i) { s.classList.toggle('is-actief', i === a); });
       panelen.forEach(function (p, i) { p.classList.toggle('is-actief', i === a); });
       if (editor && !stil) {
-        if (a === 2 || window.innerWidth <= 760) { editor.muted = true; var pr = editor.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (a === 2 || window.innerWidth <= 760) speel(editor).catch(function () {});
         else editor.pause();
       }
     }
@@ -202,7 +214,7 @@
 
   /* ---------- Pakketten: wazige achtergrondvideo speelt alleen zonder reduced motion ---------- */
   var pv = $('.pakketten__video');
-  if (pv && !stil) { pv.muted = true; var pp = pv.play(); if (pp && pp.catch) pp.catch(function () {}); }
+  if (pv && !stil) speel(pv).catch(function () {});
 
   /* ---------- FAQ: één vraag tegelijk open ---------- */
   var vragen = $$('.faq__vraag');

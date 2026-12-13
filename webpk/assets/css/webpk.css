@@ -849,6 +849,12 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .motorkap .product-paneel--editor { height: auto; }
   .motorkap .editorvenster { height: auto; }
   .motorkap .editorvenster video { position: static; height: auto; aspect-ratio: 1088 / 888; }
+  /* voorraad: de melding staat boven het venster in plaats van over de kaarten (13-12) */
+  .motorkap .product-paneel--voorraad { height: auto; justify-content: flex-start; }
+  .motorkap .hexon { position: static; width: auto; margin: 0 0 8px; padding: 12px 14px; grid-template-columns: 32px 1fr; gap: 2px 12px; }
+  .motorkap .hexon__icoon { width: 32px; height: 32px; }
+  .motorkap .hexon__icoon svg { width: 16px; height: 16px; }
+  .motorkap .hexon__regel { font-size: 13px; }
   /* het voorraadvenster past in 300px: drie kaarten op een rij, zonder meta */
   .motorkap .voorraad__site { padding: 14px 14px 16px; }
   .motorkap .voorraad__sitekop { margin-bottom: 10px; }
@@ -1145,3 +1151,10 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .overons--overlap .visie__foto{margin-bottom:-64px}
   .overons--na-overlap .overons__blok{padding-top:calc(64px + var(--sectie-ruimte))}
 }
+
+/* =========================================================================================
+   Achtergrondvideo's (13-12-2026): geen ingebouwde playknop van iOS/Safari over hero, pakketten en editorvideo
+   ========================================================================================= */
+.hero__video::-webkit-media-controls-start-playback-button, .pakketten__video::-webkit-media-controls-start-playback-button,
+.editorvenster video[autoplay]::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.hero__video::-webkit-media-controls, .pakketten__video::-webkit-media-controls { display: none !important; }
