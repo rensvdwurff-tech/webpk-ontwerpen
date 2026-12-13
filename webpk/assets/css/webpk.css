@@ -1,0 +1,916 @@
+/* Webpk — gedeelde stylesheet voor het canvas "Webpk — website" en straks het WordPress-thema.
+   Schone basis van 17-11-2026: alleen wat de goedgekeurde onderdelen gebruiken, één blok per onderdeel,
+   klassen zonder versienummer (template parts: site-kop, hero, belofte, product, werkwijze, caseuitlicht, actiebalk, kennismaking).
+   Tokens 1-op-1 uit het Design System "Webpk" (tokens.json) en _claude-docs/_brand.txt. */
+
+/* =========================================================================================
+   Fonts
+   ========================================================================================= */
+@font-face { font-family: "Webpk Display"; font-style: normal; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("../fonts/display.woff2") format("woff2"); }
+@font-face { font-family: "Webpk Display"; font-style: italic; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("../fonts/display-italic.woff2") format("woff2"); }
+@font-face { font-family: "Webpk Sans"; font-style: normal; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("../fonts/sans.woff2") format("woff2"); }
+
+/* =========================================================================================
+   Tokens
+   ========================================================================================= */
+:root {
+  /* Kleur */
+  --kleur-basis: #0b0b0c; --kleur-vlak: #1a1a1d; --kleur-accent: #e73331; --kleur-accent-diep: #c8231f;
+  --kleur-staal: #8a8a8f; --kleur-staal-licht: #6b6b70; --kleur-tekst-donker-zacht: #c9c9cd; --kleur-tekst-licht-zacht: #3a3a3e;
+  --kleur-wit: #ffffff; --kleur-mist: #f3f3f4; --kleur-lijn-donker: #2a2a2e; --kleur-lijn-licht: #dadadd;
+  /* Type */
+  --font-display: "Webpk Display", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Webpk Sans", "Helvetica Neue", Arial, sans-serif;
+  --display-breedte: 75%; --display-breedte-h3: 87.5%;
+  /* Ruimte en raster */
+  --ruimte-1: 4px; --ruimte-2: 8px; --ruimte-3: 12px; --ruimte-4: 16px; --ruimte-6: 24px; --ruimte-8: 32px;
+  --ruimte-12: 48px; --ruimte-16: 64px; --ruimte-30: 120px;
+  --goot: clamp(16px, 4vw, 48px); --max-breedte: 1440px;
+  /* Hoeken: afgerond, geen pilvorm */
+  --hoek-geen: 0;
+  --hoek-knop-rond: 12px;        /* knoppen, hamburger, pauzeknop */
+  --hoek-badge: 8px;             /* labels en badges */
+  --hoek-klein: 10px;            /* browservensters, kleine vlakken, velden */
+  --hoek-kaart: 20px;            /* kaarten, menukaart, beeld (mobiel 16px) */
+  /* Merk */
+  --pk-hoek: 12deg; --pk-hoek-tangens: 0.2126; --pk-noot-grootte: 0.38em;
+  /* Beweging */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --ease-rol: cubic-bezier(.625,.05,0,1); --rol-duur: .6s;   /* knoppen en menu */
+  --link-ease: cubic-bezier(.625,.05,0,1); --link-duur: .7s;
+  --parallax-afstand: 7%;        /* foto schuift ±7% binnen zijn kader */
+  --parallax-overmaat: 118%;     /* fotohoogte binnen het kader */
+  /* Onderdelen */
+  --kop-schaduw: linear-gradient(180deg, rgba(11,11,12,.72) 0%, rgba(11,11,12,.38) 45%, rgba(11,11,12,0) 100%);
+  --kop-schaduw-hoogte: 180px;
+  --asym-verschuiving: clamp(64px, 4px + 8vw, 160px);
+  --badge-tekst: 13px;
+}
+@media (max-width: 760px) {
+  :root { --hoek-kaart: 16px; --kop-schaduw-hoogte: 140px; }
+}
+
+/* =========================================================================================
+   Basis
+   ========================================================================================= */
+.sc-host { min-width: 0; }
+body { margin: 0; font-family: var(--font-sans); color: var(--kleur-basis); background: var(--kleur-wit); }
+
+/* Koppen en tekst (vloeiend tussen 375 en 1440 px) */
+.wpk-h1, .wpk-h2, .wpk-kengetal { font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; margin: 0; }
+.wpk-h1 { font-weight: 700; font-size: clamp(44px, 28.5px + 4.13vw, 88px); line-height: .95; letter-spacing: -0.01em; }
+.wpk-h2 { font-weight: 700; font-size: clamp(34px, 26.3px + 2.07vw, 56px); line-height: 1; }
+.wpk-kengetal { font-weight: 700; font-size: clamp(34px, 30.5px + 0.94vw, 44px); line-height: 1; }
+.wpk-h1 em, .wpk-h2 em { font-style: italic; }
+.wpk-intro { font-family: var(--font-sans); font-size: clamp(18px, 16.6px + 0.38vw, 22px); line-height: 1.5; margin: 0; }
+.wpk-tekst { font-family: var(--font-sans); font-size: clamp(16px, 15.65px + 0.094vw, 17px); line-height: 1.6; max-width: 68ch; margin: 0; }
+.wpk-klein { font-family: var(--font-sans); font-weight: 500; font-size: 14px; line-height: 1.45; margin: 0; }
+
+/* Vlakken: elke sectie krijgt er één, plus data-ondergrond="donker|licht|rood" */
+.wpk-vlak-donker { background: var(--kleur-basis); color: var(--kleur-wit); }
+.wpk-vlak-donker .wpk-tekst, .wpk-vlak-donker .wpk-intro { color: var(--kleur-tekst-donker-zacht); }
+.wpk-vlak-donker .wpk-secundair { color: var(--kleur-staal); }
+.wpk-vlak-licht { background: var(--kleur-mist); color: var(--kleur-basis); }
+.wpk-vlak-wit { background: var(--kleur-wit); color: var(--kleur-basis); }
+.wpk-vlak-licht .wpk-secundair, .wpk-vlak-wit .wpk-secundair { color: var(--kleur-staal-licht); }
+/* 12-12-2026: lopende tekst op licht en wit overal donkergrijs (was alleen in Werkwijze) */
+.wpk-vlak-licht .wpk-tekst, .wpk-vlak-wit .wpk-tekst { color: var(--kleur-tekst-licht-zacht); }
+.wpk-vlak-rood { background: var(--kleur-accent); color: var(--kleur-wit); }
+.wpk-vlak-rood .wpk-tekst, .wpk-vlak-rood .wpk-intro, .wpk-vlak-rood .wpk-secundair { color: var(--kleur-basis); }
+
+/* =========================================================================================
+   Links — onderstreping-animatie (ref. Osmo underline link)
+   .wpk-link: lijn staat er altijd; bij hover schuift hij rechts weg en komt links weer in.
+   .nav__link: geen lijn; bij hover tekent hij van links in, bij verlaten verdwijnt hij naar rechts.
+   ========================================================================================= */
+.wpk-link { --link-lijn: var(--kleur-accent); position: relative; display: inline-block; color: inherit; text-decoration: none; padding-bottom: 3px; font-family: var(--font-sans); }
+.wpk-link::before, .wpk-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--link-lijn); pointer-events: none; transition: transform var(--link-duur) var(--link-ease); }
+.wpk-link::before { transform-origin: right center; transform: scaleX(1); transition-delay: .2s; }
+.wpk-link::after { transform-origin: left center; transform: scaleX(0); transition-delay: 0s; }
+.wpk-link:hover::before, .wpk-link:focus-visible::before { transform: scaleX(0); transition-delay: 0s; }
+.wpk-link:hover::after, .wpk-link:focus-visible::after { transform: scaleX(1); transition-delay: .2s; }
+.nav__link { --link-lijn: var(--kleur-accent); position: relative; font: 500 16px/1 var(--font-sans); color: inherit; text-decoration: none; padding: 14px 0; display: inline-block; }
+.nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: var(--link-lijn); pointer-events: none; transform: scaleX(0); transform-origin: right center; transition: transform var(--link-duur) var(--link-ease); }
+.nav__link:hover::after, .nav__link:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+.nav__link--actief::after { transform: scaleX(1); }
+.wpk-vlak-licht .wpk-link, .wpk-vlak-licht .nav__link, .wpk-vlak-wit .wpk-link { --link-lijn: var(--kleur-accent-diep); }
+.wpk-link:focus-visible, .nav__link:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .wpk-link::before, .wpk-link::after, .nav__link::after { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+
+/* =========================================================================================
+   Merkelementen: pk-noot, specblad, beeldkader, foto in de kop
+   ========================================================================================= */
+.wpk-noot { display: inline-flex; align-items: flex-start; gap: .06em; }
+.wpk-noot > span { text-box: trim-both cap alphabetic; line-height: .74; }
+.wpk-noot > .wpk-noot-s { color: var(--kleur-accent); font-size: var(--pk-noot-grootte); font-weight: inherit; font-style: normal; }
+
+.wpk-spec { font-family: var(--font-sans); font-size: 15px; margin: 0; }
+.wpk-spec-rij { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ruimte-4); padding: var(--ruimte-3) 0; border-top: 1px solid var(--kleur-lijn-licht); align-items: baseline; }
+.wpk-spec-rij:first-child { border-top: 0; }  /* lijsten: geen lijn boven het eerste en onder het laatste item */
+.wpk-spec-rij > :first-child { color: var(--kleur-staal-licht); }
+.wpk-spec-rij > dd { margin: 0; text-align: right; }
+.wpk-vlak-donker .wpk-spec-rij { border-color: var(--kleur-lijn-donker); }
+.wpk-vlak-donker .wpk-spec-rij > :first-child { color: var(--kleur-staal); }
+
+/* Beeldkader: afgeronde hoeken; --kader-h = hoogte van het kader */
+.wpk-kader { --kader-h: 240px; height: var(--kader-h); background: var(--kleur-vlak); overflow: hidden; border-radius: var(--hoek-kaart); }
+.wpk-kader img, .wpk-kader video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wpk-vlak-licht .wpk-kader { background: var(--kleur-basis); }
+
+/* Foto in de kop: hoogte = hoofdletterhoogte, afgerond, komt bij laden binnen en schuift daarna licht mee (parallax). Decoratief. */
+.wpk-kopfoto { display: inline-block; position: relative; height: .72em; width: 1.8em; vertical-align: baseline; margin: 0 .06em; overflow: hidden; background: var(--kleur-vlak);
+  border-radius: min(var(--hoek-kaart), .16em); }
+.wpk-kopfoto img { position: absolute; left: 0; top: -9%; width: 100%; height: var(--parallax-overmaat); object-fit: cover; display: block; animation: zoom-in 1.2s var(--ease) both; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wpk-kopfoto img { animation: zoom-in 1.2s var(--ease) both, beeld-parallax linear both; animation-timeline: auto, view(); animation-range: normal, cover; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpk-kopfoto img { animation: none; opacity: 1; transform: none; }
+}
+
+/* =========================================================================================
+   Knop — afgerond, alleen tekst (Knop-v4).
+   Hover (ref. Osmo button): een kleurvlak schuift schuin van onder in en trekt recht; de tekst rolt als geheel omhoog
+   en komt terug in de nieuwe tekstkleur. Wit en asfalt -> rood; rood op licht -> asfalt; rood op donker -> wit.
+   Opmaak: <a class="wpk-knop wpk-knop--rood" aria-label="Tekst"><span class="knop-rol" aria-hidden="true"><span style="--i:0">T</span>…</span></a>
+   ========================================================================================= */
+.wpk-knop { --knop-vul: var(--kleur-accent); --knop-tekst-na: var(--kleur-wit);
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 26px; box-sizing: border-box;
+  border-radius: var(--hoek-knop-rond); background: var(--kleur-basis); color: var(--kleur-wit); text-decoration: none;
+  font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: .03em; }
+.wpk-knop::before { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; top: 0; height: 160%; background: var(--knop-vul); pointer-events: none;
+  transform: translateY(100%) rotate(9deg); transform-origin: 0 0; transition: transform var(--rol-duur) var(--ease-rol); }
+.wpk-knop:hover::before, .wpk-knop:focus-visible::before { transform: none; }
+.wpk-knop:hover, .wpk-knop:focus-visible { color: var(--kleur-wit); }
+.wpk-knop--rood { background: var(--kleur-accent); --knop-vul: var(--kleur-basis); }
+.wpk-knop--wit { background: var(--kleur-wit); color: var(--kleur-basis); }
+.wpk-knop--wit:hover, .wpk-knop--wit:focus-visible { color: var(--kleur-basis); }
+/* Rode knop op een donkere ondergrond: hovert naar wit */
+.wpk-vlak-donker .wpk-knop--rood, .site-kop__balk .wpk-knop--rood, .actiebalk .wpk-knop--rood { --knop-vul: var(--kleur-wit); --knop-tekst-na: var(--kleur-basis); }
+/* Rode knop in de witte menukaart: rood op licht, dus hover naar asfalt (17-11-2026; gaat voor de regel van de kopbalk) */
+.site-kop__kaart .wpk-knop--rood { --knop-vul: var(--kleur-basis); --knop-tekst-na: var(--kleur-wit); }
+/* Op het rode vlak (footer, 17-11-2026): nooit een vulkleur gelijk aan de ondergrond. Wit hovert naar asfalt (gekozen), asfalt naar wit. */
+.wpk-vlak-rood .wpk-knop--wit { --knop-vul: var(--kleur-basis); --knop-tekst-na: var(--kleur-wit); }
+.wpk-vlak-rood .wpk-knop:not(.wpk-knop--wit):not(.wpk-knop--rood) { --knop-vul: var(--kleur-wit); --knop-tekst-na: var(--kleur-basis); }
+.wpk-knop:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 3px; }
+.wpk-vlak-rood .wpk-knop:focus-visible, .wpk-knop--rood:focus-visible { outline-color: var(--kleur-wit); }
+button.wpk-knop { border: 0; margin: 0; cursor: pointer; }
+.knop-rol { display: inline-flex; overflow: hidden; white-space: pre; line-height: 1.2; }
+.knop-rol > span { display: inline-block; text-shadow: 0 1.2em var(--knop-tekst-na, currentColor); transition: transform var(--rol-duur) var(--ease-rol); transition-delay: 0s; }
+.wpk-knop:hover .knop-rol > span, .wpk-knop:focus-visible .knop-rol > span { transform: translateY(-1.2em); }
+@media (prefers-reduced-motion: reduce) {
+  .wpk-knop::before, .knop-rol > span { transition: none !important; }
+  .wpk-knop:hover .knop-rol > span, .wpk-knop:focus-visible .knop-rol > span { transform: none; }
+  .wpk-knop:hover, .wpk-knop:focus-visible { color: var(--knop-tekst-na); }
+}
+/* Bord Knop-v4 */
+.knop4-bord { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+.knop4-bord > div { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; padding: 64px; }
+
+/* =========================================================================================
+   Site-kop (template part: header) — Header-v4
+   Sticky balk met altijd logo 01 en een donkere verloop-schaduw. Na 8px scrollen faden de menu-items weg en komt de hamburger
+   op hun plek (mobiel: altijd hamburger). De streepjes bewegen bij hover en worden een kruisje als het menu open is;
+   de witte menukaart groeit uit de hamburger (clip-path). Staten op de root: .site-kop--klein, .site-kop--open.
+   Op een sitepagina: .site-kop--vast (luistert naar 'webpk:ondergrond' {boven}); op het eigen bord: .site-kop--demo.
+   ========================================================================================= */
+.site-kop--vast { position: relative; z-index: 30; height: 0; }
+.site-kop--demo { position: relative; height: 900px; overflow: hidden; }
+.site-kop__scroll { position: absolute; inset: 0; overflow-y: auto; }
+
+.site-kop__balk { position: absolute; top: 0; left: 0; right: 0; z-index: 20; height: 88px; padding: 0 var(--goot); display: flex; align-items: center; color: var(--kleur-wit); }
+.site-kop--vast .site-kop__balk { position: fixed; }
+.site-kop__scroll > .site-kop__balk { position: sticky; top: 0; margin-bottom: -88px; }
+.site-kop__balk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--kop-schaduw-hoogte); z-index: -1; pointer-events: none; background: var(--kop-schaduw); }
+.site-kop__logo { display: block; line-height: 0; }
+.site-kop__logo img { height: 26px; width: auto; display: block; }
+
+.site-kop__menu { display: flex; align-items: center; gap: var(--ruimte-8); list-style: none; margin: 0 0 0 auto; padding: 0;
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s; }
+.site-kop__menu .wpk-knop { margin-left: var(--ruimte-2); }
+.site-kop--klein .site-kop__menu { opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
+
+.site-kop__hamburger { display: grid; position: absolute; isolation: isolate; right: var(--goot); top: 18px; z-index: 3; width: 52px; height: 52px; margin: 0; padding: 0; place-items: center;
+  border: 0; border-radius: var(--hoek-knop-rond); overflow: hidden; cursor: pointer; background: var(--kleur-wit); color: var(--kleur-basis);
+  opacity: 0; visibility: hidden; transform: scale(.85); transition: opacity .3s var(--ease), transform .45s var(--ease-rol), visibility 0s .45s; }
+.site-kop--klein .site-kop__hamburger, .site-kop--open .site-kop__hamburger { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease) .1s, transform .5s var(--ease-rol) .1s, visibility 0s; }
+.site-kop__hamburger:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 3px; }
+/* Streepjes: hover = de korte wordt lang en de lange kort; open = kruisje */
+.site-kop__streepjes { display: flex; flex-direction: column; justify-content: space-between; width: 20px; height: 9px; }
+.site-kop__lijn { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 1px; transform-origin: 100% 50%; transition: transform .45s var(--ease-rol); }
+.site-kop__lijn--2 { transform: scaleX(.7); }
+.site-kop__hamburger:hover .site-kop__lijn--1, .site-kop__hamburger:focus-visible .site-kop__lijn--1 { transform: scaleX(.7); }
+.site-kop__hamburger:hover .site-kop__lijn--2, .site-kop__hamburger:focus-visible .site-kop__lijn--2 { transform: none; }
+.site-kop--open .site-kop__lijn { transform-origin: 50% 50%; }
+.site-kop--open .site-kop__lijn--1, .site-kop--open .site-kop__hamburger:hover .site-kop__lijn--1 { transform: translateY(3.5px) rotate(45deg); }
+.site-kop--open .site-kop__lijn--2, .site-kop--open .site-kop__hamburger:hover .site-kop__lijn--2 { transform: translateY(-3.5px) rotate(-45deg); }
+
+/* Menukaart: wit zoals de hamburger, start precies op de knop en vergroot zich tot de kaart; de hamburger blijft erboven als kruisje */
+.site-kop__kaart { position: absolute; top: 14px; right: var(--goot); z-index: 2; width: 360px; box-sizing: border-box; padding: 18px 22px 24px;
+  background: var(--kleur-wit); color: var(--kleur-basis); border-radius: var(--hoek-kaart); visibility: hidden;
+  clip-path: inset(4px 0 calc(100% - 56px) calc(100% - 52px) round var(--hoek-knop-rond));
+  transition: clip-path .55s var(--ease-rol), visibility 0s .55s; }
+.site-kop--open .site-kop__kaart { visibility: visible; clip-path: inset(0 0 0 0 round var(--hoek-kaart)); transition: clip-path .6s var(--ease-rol), visibility 0s; }
+.site-kop__kaartkop { display: flex; align-items: center; justify-content: space-between; min-height: 44px; opacity: 0; transition: opacity .2s ease; }
+.site-kop__kaartkop .wpk-klein { color: var(--kleur-staal-licht); }
+.site-kop__kaart > .wpk-knop { width: 100%; opacity: 0; transition: opacity .2s ease; }
+.site-kop--open .site-kop__kaartkop, .site-kop--open .site-kop__kaart > .wpk-knop { opacity: 1; transition: opacity .35s ease .25s; }
+.site-kop__links { list-style: none; margin: 8px 0 28px; padding: 0; }
+.site-kop__links li { opacity: 0; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
+.site-kop--open .site-kop__links li { opacity: 1; transform: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.site-kop--open .site-kop__links li:nth-child(1) { transition-delay: .2s; }
+.site-kop--open .site-kop__links li:nth-child(2) { transition-delay: .25s; }
+.site-kop--open .site-kop__links li:nth-child(3) { transition-delay: .3s; }
+.site-kop--open .site-kop__links li:nth-child(4) { transition-delay: .35s; }
+.site-kop__link { display: inline-block; padding: 2px 0; font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 44px; line-height: 1.05;
+  color: inherit; text-decoration: none; transition: transform .25s var(--ease), color .2s ease; }
+.site-kop__link:hover, .site-kop__link:focus-visible { color: var(--kleur-accent-diep); transform: translateX(6px); outline: none; }
+
+/* Dimlaag achter het open menu */
+.site-kop__dim { position: absolute; inset: 0; z-index: 15; background: rgba(11, 11, 12, .55); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.site-kop__dim--aan { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.site-kop--vast .site-kop__dim { position: fixed; }
+
+@media (max-width: 760px) {
+  .site-kop--demo { height: 844px; }
+  .site-kop__menu { display: none; }
+  .site-kop__hamburger { opacity: 1; visibility: visible; transform: none; }
+  .site-kop__kaart { left: var(--goot); width: auto; }
+  .site-kop__link { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-kop__menu, .site-kop__hamburger, .site-kop__lijn, .site-kop__kaart, .site-kop__kaartkop { transition: none !important; }
+}
+
+/* =========================================================================================
+   Hero (template part: hero) — Hero-v3
+   Donker, kop in drie regels met de foto in de kop, intro, knoppen; hero-video op 38% met pauzeknop.
+   ========================================================================================= */
+.hero { position: relative; height: 900px; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; pointer-events: none; }
+.hero__binnen { position: relative; z-index: 1; flex: 1 1 auto; width: 100%; max-width: var(--max-breedte); margin: 0 auto; padding: 0 var(--goot) 72px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 40px; }
+.hero .hero__kop { font-size: clamp(56px, 6px + 9vw, 136px); line-height: .92; }
+.hero__kop .regel { display: block; }
+.hero .wpk-intro { max-width: 34ch; }
+.hero__knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ruimte-4); margin-top: calc(-1 * var(--ruimte-2)); }
+@media (max-width: 760px) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero__binnen { align-items: flex-start; text-align: left; gap: 28px; padding-bottom: 96px; }
+  .hero .hero__kop { font-size: clamp(48px, 14.5vw, 72px); }
+  .hero .wpk-intro { font-size: 20px; max-width: none; }
+  .hero__knoppen { flex-direction: column; align-items: stretch; align-self: stretch; margin-top: 0; }
+  .hero__knoppen .wpk-knop { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__video { display: none; }
+}
+
+/* =========================================================================================
+   Belofte (template part: belofte) — Belofte-v2
+   Wit vlak onder de hero: grote kop links, intro en knop rechts, lager dan de kop (asymmetrisch).
+   Variabel: kop (één cursief woord), tekst, knoptekst + link, ondergrond (licht|donker).
+   ========================================================================================= */
+.belofte { padding: clamp(96px, 60px + 6.5vw, 184px) 0; }
+.belofte.wpk-vlak-licht { background: var(--kleur-wit); }   /* wit, niet mist; de header ziet het als licht */
+.belofte__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 0 var(--goot); box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start; }
+.belofte .belofte__kop { grid-column: 1 / span 6; font-size: clamp(40px, 22px + 3.6vw, 76px); line-height: .98; text-wrap: balance; }
+.belofte__rechts { grid-column: 8 / -1; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; padding-top: var(--asym-verschuiving); }
+.belofte__rechts .wpk-intro { max-width: 40ch; }
+@supports (animation-timeline: view()) {
+  .belofte__kop, .belofte__rechts { animation: in-omhoog linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+}
+@media (max-width: 760px) {
+  .belofte .belofte__kop, .belofte__rechts { grid-column: 1 / -1; }
+  .belofte__rechts { padding-top: 0; }
+  .belofte__rechts .wpk-intro { font-size: 20px; max-width: none; }
+  .belofte__rechts .wpk-knop { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belofte__kop, .belofte__rechts { animation: none; }
+}
+
+/* =========================================================================================
+   Product (template part: product) — Product-v3
+   Donker. Beeld links tot de browserrand, kop en tabs rechts. Drie tabs (klik of pijltjestoetsen), elk met een eigen beeld:
+   eigen ontwerp (twee vensters + telefoon), voorraad via Hexon (twee rijen auto's), zelf aanpassen (editorvideo in een venster).
+   Herhaler 'momenten': titel, tekst, beeldtype ontwerp|voorraad|editor. JS: actieve tab, video alleen als die tab actief is.
+   ========================================================================================= */
+.product { --product-h: clamp(460px, 200px + 40vw, 800px); padding: clamp(72px, 40px + 5.5vw, 120px) 0; overflow-x: clip; }
+.product__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 0 var(--goot); box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+.product__tekst { grid-column: 9 / -1; grid-row: 1; display: flex; flex-direction: column; gap: 40px; }
+.product .product__kop { font-size: clamp(36px, 24px + 2.6vw, 64px); line-height: 1; text-wrap: balance; }
+
+/* Tabs: de actieve tab klapt open en krijgt een rode streep */
+.product__tabs { list-style: none; margin: 0; padding: 0; }
+.product-tab { position: relative; border-bottom: 1px solid var(--kleur-lijn-donker); }
+.product-tab:last-child { border-bottom-color: transparent; }
+.product-tab__knop { display: block; width: 100%; padding: 22px 0; margin: 0; background: none; border: 0; text-align: left; cursor: pointer; color: var(--kleur-staal);
+  font-family: var(--font-display); font-stretch: 87.5%; font-variation-settings: "wdth" 87.5; font-weight: 600; font-size: clamp(20px, 16px + .6vw, 26px); line-height: 1.15;
+  transition: color .3s var(--ease); }
+.product-tab__knop:hover { color: var(--kleur-tekst-donker-zacht); }
+.product-tab__knop:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 4px; }
+.product-tab.is-actief .product-tab__knop { color: var(--kleur-wit); padding-bottom: 12px; }
+.product-tab__tekst { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.product-tab__tekst > div { overflow: hidden; }
+.product-tab__tekst .wpk-tekst { max-width: 42ch; padding-bottom: 24px; opacity: 0; transition: opacity .4s ease; }
+.product-tab.is-actief .product-tab__tekst { grid-template-rows: 1fr; }
+.product-tab.is-actief .product-tab__tekst .wpk-tekst { opacity: 1; transition-delay: .15s; }
+.product-tab__lijn { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.product-tab__lijn i { display: block; height: 100%; background: var(--kleur-accent); transform: scaleX(0); transform-origin: 0 50%; }
+.product-tab.is-actief .product-tab__lijn i { transform: scaleX(1); }
+
+/* Beeld: drie panelen op elkaar die overvloeien; tot de linker browserrand, geen vlak erachter */
+.product__beeld { grid-column: 1 / span 7; grid-row: 1; position: relative; isolation: isolate; height: var(--product-h);
+  margin-left: calc(-1 * (var(--goot) + max(0px, (100vw - var(--max-breedte)) / 2))); }
+.product-paneel { position: absolute; inset: 0; box-sizing: border-box; opacity: 0; visibility: hidden; transform: scale(1.02);
+  transition: opacity .6s var(--ease), transform .9s var(--ease), visibility 0s linear .6s; }
+.product-paneel.is-actief { opacity: 1; visibility: visible; transform: none; transition: opacity .6s var(--ease), transform .9s var(--ease), visibility 0s; }
+.product-paneel--voorraad, .product-paneel--editor { display: flex; flex-direction: column; justify-content: center; align-items: stretch; }
+
+/* Browservenster */
+.pvenster { position: absolute; background: var(--kleur-vlak); border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-klein); overflow: hidden; }
+.pvenster__balk { height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #202024; border-bottom: 1px solid var(--kleur-lijn-donker); }
+.pvenster__stippen { display: flex; gap: 6px; }
+.pvenster__stippen i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3e; }
+.pvenster__url { flex: 0 1 260px; height: 20px; border-radius: 4px; background: var(--kleur-basis); display: flex; align-items: center; gap: 6px; padding: 0 10px; font: 500 11px/1 var(--font-sans); color: var(--kleur-staal); }
+.pvenster__url svg { width: 10px; height: 10px; flex: 0 0 auto; }
+.pvenster__scherm { position: relative; overflow: hidden; }
+/* Een venster dat tegen de browserrand loopt: links recht */
+.ontwerpen__voor, .voorraad__venster, .editorvenster { border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+/* Moment 1: eigen ontwerp — de site van Mutekey Motors in twee vensters en op een telefoon */
+.ontwerpen { position: relative; height: 100%; }
+.ontwerpen__achter { top: 0; right: 0; width: 78%; }
+.ontwerpen__achter .pvenster__scherm { height: calc(var(--product-h) * .58); }
+.ontwerpen__voor { left: 0; bottom: 0; width: 64%; z-index: 2; }
+.ontwerpen__voor .pvenster__scherm { height: calc(var(--product-h) * .42); }
+.ontwerpen__telefoon { position: absolute; right: 6%; bottom: 0; z-index: 3; width: max(84px, calc(var(--product-h) * .23)); aspect-ratio: 9 / 19; border: 6px solid #202024; border-radius: 26px; overflow: hidden; background: var(--kleur-basis); }
+.ontwerpen__scherm-beeld { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.ontwerpen__telefoon .ontwerpen__scherm-beeld { position: absolute; inset: 0; }
+
+/* Moment 2: voorraad via Hexon — een auto komt binnen en staat vooraan op de site */
+.voorraad { position: relative; padding: 0; }
+.voorraad__venster { position: relative; }
+.voorraad__site { background: var(--kleur-wit); color: var(--kleur-basis); padding: 22px 22px 26px; }
+.voorraad__sitekop { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+.voorraad__sitekop b { font: 700 22px/1 var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; }
+.voorraad__filters { display: flex; gap: 6px; }
+.voorraad__filters i { width: 54px; height: 22px; border: 1px solid var(--kleur-lijn-licht); border-radius: 11px; }
+.voorraad__lijst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; list-style: none; margin: 0; padding: 0; }
+.vkaart { position: relative; background: var(--kleur-mist); border-radius: var(--hoek-klein); overflow: hidden; }
+.vkaart img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.vkaart__info { padding: 10px 12px 12px; display: grid; gap: 3px; }
+.vkaart__naam { font: 600 13px/1.25 var(--font-sans); }
+.vkaart__meta { font: 500 11px/1.3 var(--font-sans); color: var(--kleur-staal-licht); }
+.vkaart__prijs { font: 700 15px/1 var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.vkaart__nieuw { position: absolute; top: 8px; left: 8px; padding: 5px 8px; border-radius: var(--hoek-badge); background: var(--kleur-accent); color: var(--kleur-wit); font: 600 11px/1 var(--font-sans); }
+.vkaart--nieuw { outline: 2px solid var(--kleur-accent); outline-offset: 0; }
+.hexon { position: absolute; z-index: 2; top: 52px; right: 24px; width: 290px; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-klein);
+  background: var(--kleur-vlak); color: var(--kleur-wit); display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; align-items: center; }
+.hexon__icoon { grid-row: 1 / 3; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: var(--kleur-accent); color: var(--kleur-wit); }
+.hexon__icoon svg { width: 20px; height: 20px; }
+.hexon__regel { font: 600 14px/1.25 var(--font-sans); }
+.hexon__klein { font: 500 12px/1.3 var(--font-sans); color: var(--kleur-staal); }
+
+/* Moment 3: zelf aanpassen — de demovideo van de editor in een venster */
+.editorvenster { position: relative; height: 100%; display: flex; flex-direction: column; }
+.editorvenster video { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; width: 100%; height: calc(100% - 34px); object-fit: cover; object-position: left top; display: block; background: var(--kleur-wit); }
+
+/* Entree van de beelden bij elke wissel */
+.product-paneel.is-actief .ontwerpen__achter { animation: product-van-rechts .9s var(--ease) both; }
+.product-paneel.is-actief .ontwerpen__voor { animation: product-van-links .9s var(--ease) .12s both; }
+.product-paneel.is-actief .ontwerpen__telefoon { animation: product-op .9s var(--ease) .24s both; }
+.product-paneel.is-actief .voorraad__venster { animation: product-op .8s var(--ease) both; }
+.product-paneel.is-actief .hexon { animation: hexon-in .6s var(--ease) .9s both; }
+.product-paneel.is-actief .vkaart--nieuw { animation: kaart-in .7s var(--ease) 1.5s both; }
+.product-paneel.is-actief .vkaart:not(.vkaart--nieuw) { animation: kaart-schuif .7s var(--ease) 1.5s both; }
+
+@media (max-width: 760px) {
+  .product { --product-h: 380px; }
+  .product__binnen { grid-template-columns: minmax(0, 1fr); }
+  .product__tekst { display: contents; }
+  .product .product__kop { order: 1; margin-bottom: 32px; }
+  .product__beeld { grid-column: 1 / -1; grid-row: auto; order: 2; margin-bottom: 16px; margin-left: calc(-1 * var(--goot)); }
+  .product__bediening { grid-column: 1 / -1; order: 3; }
+  .product-tab__knop { padding: 18px 0; min-height: 44px; }
+  .ontwerpen__telefoon { border-width: 4px; border-radius: 18px; }
+  .pvenster__url { flex-basis: 140px; }
+  .hexon { width: auto; left: 12px; right: 12px; top: 44px; }
+  .voorraad__filters { display: none; }
+  .voorraad__lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voorraad__lijst .vkaart:nth-child(n+5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-paneel, .product-tab__tekst, .product-tab__tekst .wpk-tekst { transition: none !important; }
+  .product-paneel.is-actief * { animation: none !important; }
+}
+
+/* =========================================================================================
+   Werkwijze (template part: werkwijze) — Werkwijze-v2
+   Wit. Vijf stappen links (label "Stap 01", kop, tekst; knop in de laatste stap), rechts één vast beeld (sticky) dat per stap
+   overvloeit, tot de rechter browserrand met ronde hoeken links. De stap in het midden licht op. CSS scroll-timelines, geen JS.
+   Herhaler 'stappen': kop, tekst, afbeelding. Mobiel: per stap een eigen afgeronde foto.
+   ========================================================================================= */
+.werkwijze { padding: clamp(96px, 60px + 6.5vw, 176px) 0; overflow-x: clip; timeline-scope: --ww-1, --ww-2, --ww-3, --ww-4, --ww-5; }
+.werkwijze.wpk-vlak-licht { background: var(--kleur-wit); }
+.werkwijze__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 0 var(--goot); box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.werkwijze__links { grid-column: 1 / span 5; }
+.werkwijze__stappen { list-style: none; margin: 0; padding: 0; }
+.werkwijze__stap { min-height: clamp(340px, 62vh, 600px); display: flex; flex-direction: column; justify-content: center; gap: 20px; box-sizing: border-box; padding: 40px 0; }
+.werkwijze__label { margin: 0 0 -8px; color: var(--kleur-accent-diep); font-variant-numeric: tabular-nums; }
+.werkwijze__stapkop { margin: 0; font-family: var(--font-display); font-stretch: 87.5%; font-variation-settings: "wdth" 87.5; font-weight: 600;
+  font-size: clamp(34px, 30.5px + 0.94vw, 44px); line-height: 1.05; text-wrap: balance; }
+.werkwijze__stap .wpk-tekst { max-width: 44ch; color: var(--kleur-tekst-licht-zacht); }
+.werkwijze__stapfoto { display: none; }
+.werkwijze__slot { margin-top: 8px; }
+.werkwijze__rechts { grid-column: 7 / -1; align-self: stretch; }
+.werkwijze__beeld { --ww-h: min(680px, calc(100vh - 176px)); position: sticky; top: calc(50vh - var(--ww-h) / 2 + 24px); height: var(--ww-h);
+  margin-right: calc(-1 * (var(--goot) + max(0px, (100vw - var(--max-breedte)) / 2)));
+  background: var(--kleur-mist); overflow: hidden; border-radius: var(--hoek-kaart) 0 0 var(--hoek-kaart); }
+.werkwijze__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.werkwijze__foto:not(:first-child) { opacity: 0; }
+@supports (animation-timeline: view()) {
+  .werkwijze__stap:nth-child(1) { view-timeline-name: --ww-1; }
+  .werkwijze__stap:nth-child(2) { view-timeline-name: --ww-2; }
+  .werkwijze__stap:nth-child(3) { view-timeline-name: --ww-3; }
+  .werkwijze__stap:nth-child(4) { view-timeline-name: --ww-4; }
+  .werkwijze__stap:nth-child(5) { view-timeline-name: --ww-5; }
+  /* De stap in het midden licht op, de rest zakt terug */
+  .werkwijze__stap > :not(.werkwijze__stapfoto) { animation: ww-stap linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .werkwijze__stap:first-child > :not(.werkwijze__stapfoto) { animation-name: ww-stap-eerste; }
+  .werkwijze__stap:last-child > :not(.werkwijze__stapfoto) { animation-name: ww-stap-laatste; }
+  /* Het volgende beeld schuift over het vorige: opacity + een kleine zoom binnen het kader */
+  .werkwijze__foto:not(:first-child) { animation: ww-foto linear both; animation-range: cover 22% cover 40%; }
+  .werkwijze__foto:nth-child(2) { animation-timeline: --ww-2; }
+  .werkwijze__foto:nth-child(3) { animation-timeline: --ww-3; }
+  .werkwijze__foto:nth-child(4) { animation-timeline: --ww-4; }
+  .werkwijze__foto:nth-child(5) { animation-timeline: --ww-5; }
+}
+/* Demo op het eigen bord: een scrollvenster van 900 hoog; uit op een sitepagina */
+.werkwijze-demo { height: 900px; overflow-y: auto; background: var(--kleur-wit); }
+@media (max-width: 760px) {
+  .werkwijze__links { grid-column: 1 / -1; }
+  .werkwijze__rechts { display: none; }
+  .werkwijze__stap { min-height: 0; padding: 40px 0 0; gap: 16px; }
+  .werkwijze__stap:first-child { padding-top: 0; }
+  .werkwijze__stap > :not(.werkwijze__stapfoto) { animation: none !important; }
+  .werkwijze__stapfoto { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; border-radius: var(--hoek-kaart); }
+  .werkwijze__slot .wpk-knop { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .werkwijze__stap > :not(.werkwijze__stapfoto) { animation: none !important; }
+  .werkwijze__foto:not(:first-child) { animation-name: ww-foto-zacht; }   /* alleen overvloeien, geen zoom */
+}
+
+/* =========================================================================================
+   Caseuitlicht (template part: caseuitlicht) — Caseuitlicht-v2
+   Donker. Kop + intro links, witte knop rechts. Twee kolommen fotokaarten van ongelijke hoogte; kaart = één link.
+   Foto schuift subtiel mee (parallax via data-parallax en het scroll-script van de pagina), verloop als leeslaag,
+   naam cursief linksboven. Hover/focus: foto wazig en donkerder, labels verschijnen, een rode pill 'Bekijk case'
+   volgt de muis (--cx/--cy). Mobiel: geen pill, labels altijd zichtbaar. Herhaler cases: naam, foto, labels, link.
+   ========================================================================================= */
+.caseuitlicht { padding: var(--ruimte-30) var(--goot); overflow-x: clip; }
+.caseuitlicht__binnen { max-width: calc(var(--max-breedte) - 2 * var(--goot)); margin: 0 auto; }
+.caseuitlicht__kopregel { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--ruimte-12); margin-bottom: 72px; }
+.caseuitlicht .caseuitlicht__kop { font-size: clamp(40px, 26px + 2.6vw, 68px); line-height: .98; text-wrap: balance; }
+.caseuitlicht__intro { margin-top: var(--ruimte-6); max-width: 52ch; }
+.caseuitlicht__alle { flex: 0 0 auto; }
+.caseuitlicht__raster { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.caseuitlicht__kolom { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+
+.casekaart { --ratio: 1.48; position: relative; isolation: isolate; display: block; aspect-ratio: var(--ratio); overflow: hidden; border-radius: var(--hoek-kaart);
+  background: var(--kleur-vlak); color: var(--kleur-wit); text-decoration: none; }
+.casekaart--a { --ratio: 1.48; }
+.casekaart--b { --ratio: 1.33; }
+.casekaart--c { --ratio: 1; }
+.casekaart--d { --ratio: 1.34; }
+.casekaart__foto { position: absolute; left: 0; top: -9%; z-index: -2; width: 100%; height: var(--parallax-overmaat); object-fit: cover;
+  translate: 0 var(--parallax-y, 0%); transition: filter .6s var(--ease), scale .9s var(--ease); }
+/* Leeslaag: boven en onder iets donkerder; bij hover het hele vlak donkerder */
+.casekaart::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,11,12,.55) 0%, rgba(11,11,12,0) 34%, rgba(11,11,12,0) 66%, rgba(11,11,12,.5) 100%);
+  transition: background-color .6s var(--ease); }
+.casekaart:hover::before, .casekaart:focus-visible::before { background-color: rgba(11,11,12,.42); }
+.casekaart:hover .casekaart__foto, .casekaart:focus-visible .casekaart__foto { filter: blur(14px); scale: 1.06; }
+.casekaart:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 4px; }
+.casekaart__naam { position: absolute; top: 32px; left: 36px; right: 45%; margin: 0;
+  font-family: var(--font-display); font-style: italic; font-stretch: 87.5%; font-variation-settings: "wdth" 87.5; font-weight: 700;
+  font-size: clamp(30px, 18px + 2vw, 50px); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+.casekaart--c .casekaart__naam { right: 36px; }
+.casekaart__labels { position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.casekaart__labels li { font: 500 var(--badge-tekst)/1 var(--font-sans); padding: 6px 10px; border-radius: var(--hoek-badge); white-space: nowrap; color: var(--kleur-wit);
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.casekaart__labels li:nth-child(2) { transition-delay: .04s; }
+.casekaart__labels li:nth-child(3) { transition-delay: .08s; }
+.casekaart:hover .casekaart__labels li, .casekaart:focus-visible .casekaart__labels li { opacity: 1; transform: none; }
+/* Cursor-pill: volgt de muis; met toetsenbordfocus in het midden van de kaart */
+.casekaart__cursor { position: absolute; z-index: 3; left: var(--cx, 50%); top: var(--cy, 50%); padding: 10px 16px; border-radius: 999px;
+  background: var(--kleur-accent-diep); color: var(--kleur-wit); font: 600 14px/1 var(--font-sans); white-space: nowrap; pointer-events: none;
+  transform: translate(-50%, -50%) scale(0); transition: transform .35s var(--ease-rol); }
+.casekaart:hover .casekaart__cursor, .casekaart:focus-visible .casekaart__cursor { transform: translate(-50%, -50%) scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  .casekaart { cursor: none; }
+}
+/* Lege staat (tweak 'alleen Mutekey'): één brede kaart */
+.caseuitlicht--een .caseuitlicht__raster { grid-template-columns: 1fr; }
+.caseuitlicht--een .casekaart--nep, .caseuitlicht--een .caseuitlicht__kolom--rechts { display: none; }
+.caseuitlicht--een .casekaart--a { --ratio: 2.2; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .casekaart__labels li { font-size: 12px; padding: 5px 9px; }
+}
+@media (max-width: 760px) {
+  .caseuitlicht { padding: 72px var(--goot) 88px; }
+  .caseuitlicht__kopregel { flex-direction: column; align-items: stretch; gap: var(--ruimte-8); margin-bottom: var(--ruimte-12); }
+  .caseuitlicht__alle { justify-content: space-between; width: 100%; }
+  .caseuitlicht__raster { grid-template-columns: 1fr; gap: var(--ruimte-4); }
+  .caseuitlicht__kolom { display: contents; }
+  .casekaart--a { order: 1; }
+  .casekaart--c { order: 2; }
+  .casekaart--b { order: 3; }
+  .casekaart--d { order: 4; }
+  .casekaart, .casekaart--a, .casekaart--b, .casekaart--c, .casekaart--d, .caseuitlicht--een .casekaart--a { --ratio: .82; }
+  .casekaart { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 16px; box-sizing: border-box; }
+  .casekaart::before { background: linear-gradient(180deg, rgba(11,11,12,.55) 0%, rgba(11,11,12,0) 30%, rgba(11,11,12,0) 45%, rgba(11,11,12,.72) 100%); }
+  .casekaart__naam { top: 22px; left: 22px; right: 22px; font-size: 34px; }
+  .casekaart__labels { position: static; width: auto; }
+  .casekaart__labels li { opacity: 1; transform: none; font-size: 12px; padding: 5px 9px; }
+  .casekaart__cursor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casekaart__foto, .casekaart::before, .casekaart__labels li, .casekaart__cursor { transition: none !important; }
+  .casekaart__foto { translate: none; }
+  .casekaart:hover .casekaart__foto, .casekaart:focus-visible .casekaart__foto { scale: 1; }
+}
+
+/* =========================================================================================
+   Actiebalk (alleen mobiel) — Actiebalk-v2
+   Vaste balk onderin met 'Kennismaking plannen', schuift in vanaf sectie 2; verborgen boven 760px. .actiebalk--los = stilstaand op het bord.
+   ========================================================================================= */
+.actiebalk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px var(--goot) calc(10px + env(safe-area-inset-bottom)); box-sizing: border-box;
+  background: var(--kleur-basis); border-top: 1px solid var(--kleur-lijn-donker); transform: translateY(100%); visibility: hidden;
+  transition: transform .45s var(--ease), visibility 0s .45s; }
+.actiebalk--aan { transform: none; visibility: visible; transition: transform .45s var(--ease), visibility 0s; }
+.actiebalk--los { position: relative; transform: none; visibility: visible; }
+.actiebalk .wpk-knop { width: 100%; }
+@media (min-width: 761px) {
+  .actiebalk:not(.actiebalk--los) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actiebalk { transition: none !important; }
+}
+
+/* =========================================================================================
+   Keyframes
+   ========================================================================================= */
+@keyframes in-omhoog { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes zoom-in { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes beeld-parallax { from { translate: 0 calc(-1 * var(--parallax-afstand)); } to { translate: 0 var(--parallax-afstand); } }
+@keyframes product-op { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+@keyframes product-van-rechts { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes product-van-links { from { opacity: 0; transform: translate(-40px, 24px); } to { opacity: 1; transform: none; } }
+@keyframes hexon-in { from { opacity: 0; transform: translate(-24px, 0); } to { opacity: 1; transform: none; } }
+@keyframes kaart-in { 0% { opacity: 0; transform: translateY(-14px) scale(.94); outline-color: transparent; } 70% { opacity: 1; transform: none; outline-color: var(--kleur-accent); } 100% { opacity: 1; transform: none; } }
+@keyframes kaart-schuif { from { transform: translateX(-16px); } to { transform: none; } }
+@keyframes ww-stap { 0% { opacity: .22; } 32%, 66% { opacity: 1; } 100% { opacity: .22; } }
+@keyframes ww-stap-eerste { 0%, 66% { opacity: 1; } 100% { opacity: .22; } }
+@keyframes ww-stap-laatste { 0% { opacity: .22; } 32%, 100% { opacity: 1; } }
+@keyframes ww-foto { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes ww-foto-zacht { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================================================================
+   Footer (template part: footer) — Footer-v1, 17-11-2026 (ref. Brand Creatives: CTA en footer in één blok)
+   Rood vlak #E73331 (het logorood), alle tekst wit. Wit op rood haalt 4,3:1, dus alle tekst is groot genoeg voor AA:
+   minimaal 19px vet (Display 700) of 24px. Boven: kop + intro + contact links, formulier rechts.
+   Midden: kolommen. Onder: regel met © en links.
+   Reveal: <main class="site-main"> ligt erboven (z-index 1); de inhoud van de footer loopt bij binnenkomen achter op de rand
+   (CSS view-timeline, niet bij reduced motion), zodat het blok onder de vorige sectie vandaan lijkt te komen.
+   ========================================================================================= */
+.site-main { position: relative; z-index: 1; }
+.site-voet { position: relative; z-index: 0; overflow: clip; padding: clamp(96px, 16px + 10vw, 176px) var(--goot) clamp(24px, 3vw, 48px); }
+.site-voet__binnen { max-width: calc(var(--max-breedte) - 2 * var(--goot)); margin: 0 auto; }
+.site-voet a:not(.wpk-knop) { color: inherit; }   /* niet op knoppen: een witte knop houdt asfalt tekst */
+.site-voet .wpk-link, .site-voet .nav__link { --link-lijn: var(--kleur-wit); }
+.site-voet .wpk-link:focus-visible, .site-voet .nav__link:focus-visible, .site-voet .wpk-knop:focus-visible { outline-color: var(--kleur-wit); }
+.site-voet__groot { font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 20px; line-height: 1.3; }
+
+/* Boven: CTA */
+.site-voet__cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 8vw, 144px); align-items: start; }
+.site-voet .site-voet__kop { font-size: clamp(48px, 26px + 4.9vw, 96px); line-height: .95; letter-spacing: -0.01em; text-wrap: balance; }
+.site-voet__intro { margin: var(--ruimte-8) 0 0; max-width: 30ch; font-family: var(--font-sans); font-size: 24px; line-height: 1.4; color: var(--kleur-wit); }
+.site-voet__contact { margin: var(--ruimte-12) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--ruimte-2) var(--ruimte-8); }
+.site-voet__rechts { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ruimte-6); }
+.site-voet__rechts .wpk-knop { align-self: flex-start; }
+
+/* Formulier: velden met alleen een witte onderlijn */
+.voet-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ruimte-6) var(--ruimte-8); width: 100%; }
+.voet-veld { display: flex; flex-direction: column; gap: var(--ruimte-2); }
+.voet-veld--breed { grid-column: 1 / -1; }
+.voet-veld__label { font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 19px; line-height: 1.2; }
+.voet-veld__invoer { box-sizing: border-box; width: 100%; padding: 6px 0 10px; border: 0; border-bottom: 1px solid var(--kleur-wit); border-radius: 0; background: transparent;
+  color: var(--kleur-wit); font: 400 24px/1.3 var(--font-sans); transition: border-color .2s ease, box-shadow .2s ease; }
+textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
+.voet-veld__invoer:focus { outline: none; box-shadow: 0 1px 0 0 var(--kleur-wit); }
+.voet-veld__invoer:focus-visible { outline: 2px solid var(--kleur-wit); outline-offset: 4px; }
+.voet-form .wpk-knop { grid-column: 1 / -1; justify-self: start; margin-top: var(--ruimte-2); }
+
+/* Midden: kolommen */
+.site-voet__kolommen { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ruimte-12) var(--ruimte-8);
+  margin-top: clamp(96px, 8vw, 144px); padding-top: var(--ruimte-12); border-top: 1px solid var(--kleur-wit); }
+.site-voet__kolomkop { margin: 0 0 var(--ruimte-4); font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 26px; line-height: 1.1; }
+.site-voet__lijst { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.site-voet__lijst .nav__link { padding: 6px 0; font: 700 20px/1.2 var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; }
+.site-voet__lijst .nav__link::after { bottom: 3px; }
+.site-voet__tekst { margin: 0; padding: 6px 0; }
+
+/* Onder: regel en woordmerk */
+.site-voet__onder { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ruimte-4) var(--ruimte-8); margin-top: clamp(64px, 6vw, 112px); }
+.site-voet__onder ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--ruimte-2) var(--ruimte-8); }
+.site-voet__onder .nav__link { padding: 4px 0; font: 700 19px/1.2 var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-voet__binnen { animation: voet-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes voet-in { from { transform: translateY(-28%); } to { transform: none; } }
+
+@media (max-width: 1024px) {
+  .site-voet__kolommen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .site-voet { padding-top: 88px; }
+  .site-voet__cta { grid-template-columns: minmax(0, 1fr); row-gap: var(--ruimte-12); }
+  .site-voet__rechts .wpk-knop, .voet-form .wpk-knop { align-self: stretch; width: 100%; }
+  .voet-form { grid-template-columns: minmax(0, 1fr); }
+  .site-voet__kolommen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-voet__onder { flex-direction: column; }
+  .site-voet { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }   /* ruimte voor de vaste actiebalk */
+}
+
+/* =========================================================================================
+   Kennismaking (template part: kennismaking) — Kennismaking-v1, 30-11-2026
+   Multistep-formulier op donker: één vraag per scherm, geen vraagnummers, keuzeregels als specblad met haarlijnen,
+   voortgangsbalk, Terug (tekstlink) + rode Volgende (Knop-v4). Twee weergaven van hetzelfde formulier:
+   .kennis--offcanvas  paneel van rechts (560px, mobiel schermvullend), pagina erachter gedimd; opent vanaf elke knop met
+                       [data-kennismaking] (één klik-luisteraar in het component), sluit met het kruisje, Esc of de dim.
+   .kennis--pagina     hetzelfde formulier in een kader op /kennismaking.
+   .kennis--los        stilstaand op het eigen bord (absolute in plaats van fixed).
+   ========================================================================================= */
+.kennis { font-family: var(--font-sans); color: var(--kleur-wit); }
+.kennis--offcanvas { position: fixed; inset: 0; z-index: 60; visibility: hidden; pointer-events: none; transition: visibility 0s var(--rol-duur); }
+.kennis--los { position: relative; height: 100vh; overflow: hidden; }
+.kennis--open { visibility: visible; pointer-events: auto; transition: none; }
+.kennis__achter { position: absolute; inset: 0; }
+.kennis__dim { position: absolute; inset: 0; background: rgba(11, 11, 12, .62); opacity: 0; transition: opacity .45s var(--ease); }
+.kennis--open .kennis__dim { opacity: 1; }
+
+.kennis__paneel { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%); box-sizing: border-box; display: flex; flex-direction: column;
+  background: var(--kleur-basis); border-radius: var(--hoek-kaart) 0 0 var(--hoek-kaart); overflow: hidden;
+  transform: translateX(100%); transition: transform var(--rol-duur) var(--ease-rol); }
+.kennis--open .kennis__paneel { transform: none; }
+.kennis__paneel:focus { outline: none; }
+
+.kennis__kop { display: flex; align-items: center; justify-content: space-between; gap: var(--ruimte-4); height: 88px; padding: 0 28px 0 40px; flex: none; }
+.kennis__kop img { height: 26px; width: auto; display: block; }
+.kennis__sluit { width: 52px; height: 52px; display: grid; place-items: center; margin: 0; padding: 0; background: transparent; color: var(--kleur-wit);
+  border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-knop-rond); cursor: pointer; transition: border-color .3s var(--ease), background .3s var(--ease), color .3s var(--ease); }
+.kennis__sluit:hover { background: var(--kleur-wit); color: var(--kleur-basis); border-color: var(--kleur-wit); }
+.kennis__sluit:focus-visible { outline: 2px solid var(--kleur-accent); outline-offset: 3px; }
+.kennis__sluit svg { transition: transform var(--rol-duur) var(--ease-rol); }
+.kennis__sluit:hover svg { transform: rotate(90deg); }
+
+.kennis__voortgang { flex: none; height: 2px; margin: 0 40px; background: var(--kleur-lijn-donker); overflow: hidden; }
+.kennis__voortgang > span { display: block; height: 100%; background: var(--kleur-accent); transform-origin: left center; transition: transform var(--rol-duur) var(--ease-rol); }
+
+.kennis__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 56px 40px 40px; }
+.kennis__scherm { animation: kennis-in .5s var(--ease) both; }
+@keyframes kennis-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.kennis__vraag { margin: 0; font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700;
+  font-size: clamp(34px, 30.5px + 0.94vw, 44px); line-height: 1; text-wrap: balance; }
+.kennis__vraag:focus { outline: none; }
+.kennis__vraag em { font-style: italic; }
+.kennis__hint { margin: var(--ruimte-4) 0 0; max-width: 40ch; font-size: 17px; line-height: 1.55; color: var(--kleur-tekst-donker-zacht); }
+
+/* Keuzeregels als specblad: tekst links, teken rechts, haarlijnen ertussen */
+.kennis__keuzes { margin: 40px 0 0; padding: 0; border: 0; min-width: 0; }
+.kennis__keuzes legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kennis__lijst { margin: 0; padding: 0; list-style: none; }
+.kennis__lijst > li:last-child .kennis__keuze { border-bottom: 0; }
+.kennis__keuze { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ruimte-4);
+  padding: 20px 0; border-bottom: 1px solid var(--kleur-lijn-donker); cursor: pointer; }
+.kennis__invoer-verborgen { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.kennis__keuzetekst { font-size: 19px; font-weight: 500; line-height: 1.35; color: var(--kleur-tekst-donker-zacht); transition: color .3s var(--ease), transform var(--rol-duur) var(--ease-rol); }
+.kennis__teken { position: relative; width: 24px; height: 24px; box-sizing: border-box; border: 1.5px solid var(--kleur-staal); border-radius: 50%; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.kennis__teken::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--kleur-wit); transform: scale(0); transition: transform .35s var(--ease-rol); }
+.kennis__teken--vak { border-radius: 6px; }
+.kennis__teken--vak::after { inset: auto; left: 7px; top: 3px; width: 6px; height: 11px; border-radius: 0; background: none; border: solid var(--kleur-wit); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); }
+.kennis__keuze:hover .kennis__keuzetekst { color: var(--kleur-wit); transform: translateX(6px); }
+.kennis__keuze:hover .kennis__teken { border-color: var(--kleur-wit); }
+.kennis__invoer-verborgen:checked ~ .kennis__keuzetekst { color: var(--kleur-wit); }
+.kennis__invoer-verborgen:checked ~ .kennis__teken { background: var(--kleur-accent); border-color: var(--kleur-accent); }
+.kennis__invoer-verborgen:checked ~ .kennis__teken::after { transform: scale(1); }
+.kennis__invoer-verborgen:checked ~ .kennis__teken--vak::after { transform: rotate(45deg) scale(1); }
+.kennis__invoer-verborgen:focus-visible ~ .kennis__teken { outline: 2px solid var(--kleur-wit); outline-offset: 3px; }
+
+/* Foutmelding: rood op asfalt (4,6:1) met een teken ervoor, nooit alleen kleur */
+.kennis__fout { display: flex; align-items: flex-start; gap: var(--ruimte-2); margin: var(--ruimte-3) 0 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--kleur-accent); }
+.kennis__fout svg { flex: none; margin-top: 1px; }
+
+/* Velden: vlak met 10px hoek */
+.kennis__velden { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ruimte-6) var(--ruimte-4); margin-top: 40px; }
+.kennis__veld { display: flex; flex-direction: column; gap: var(--ruimte-2); min-width: 0; }
+.kennis__veld--breed { grid-column: 1 / -1; }
+.kennis__label { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--kleur-wit); }
+.kennis__label span { color: var(--kleur-staal); font-weight: 400; }
+.kennis__invoer { box-sizing: border-box; width: 100%; height: 56px; padding: 0 16px; margin: 0; background: var(--kleur-vlak); color: var(--kleur-wit);
+  border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-klein); font: 400 18px/1.3 var(--font-sans); transition: border-color .25s var(--ease); }
+.kennis__invoer:hover { border-color: var(--kleur-staal); }
+.kennis__invoer:focus { outline: none; border-color: var(--kleur-wit); }
+.kennis__invoer:focus-visible { outline: 2px solid var(--kleur-wit); outline-offset: 2px; }
+.kennis__invoer[aria-invalid="true"] { border-color: var(--kleur-accent); }
+.kennis__privacy { margin: var(--ruimte-6) 0 0; font-size: 14px; line-height: 1.5; color: var(--kleur-staal); }
+.kennis__privacy a { color: var(--kleur-tekst-donker-zacht); }
+
+/* Onderbalk: Terug (tekstlink) links, rode Volgende rechts */
+.kennis__voet { flex: none; display: flex; align-items: center; gap: var(--ruimte-6); padding: 20px 40px; border-top: 1px solid var(--kleur-lijn-donker); }
+.kennis__voet .wpk-knop { margin-left: auto; }
+.kennis__terug { margin: 0; padding: 4px 0 3px; border: 0; background: none; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--kleur-wit); }
+
+/* Verzonden: wat gebeurt er nu */
+.kennis__stappen { margin: 40px 0 0; padding: 0; list-style: none; }
+.kennis__stappen > .kennis__stap:last-child { border-bottom: 0; }
+.kennis__stappen > .kennis__stap:first-child { padding-top: 0; }
+.kennis__stap { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--ruimte-4); padding: 18px 0; border-bottom: 1px solid var(--kleur-lijn-donker); }
+.kennis__stap dt, .kennis__stap > :first-child { margin: 0; font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--kleur-wit); }
+.kennis__stap dd, .kennis__stap > :last-child { margin: 0; font-size: 17px; line-height: 1.55; color: var(--kleur-tekst-donker-zacht); }
+
+/* Weergave in de pagina */
+.kennis--pagina .kennis__paneel { position: relative; transform: none; width: 100%; min-height: 680px; border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-kaart); }
+.kennis--pagina .kennis__voortgang { margin-top: 32px; }
+
+@media (max-width: 760px) {
+  .kennis__paneel { width: 100%; border-radius: 0; }
+  .kennis__kop { height: 72px; padding: 0 var(--goot); }
+  .kennis__voortgang { margin: 0 var(--goot); }
+  .kennis__body { padding: 40px var(--goot) 32px; }
+  .kennis__voet { padding: 12px var(--goot) calc(12px + env(safe-area-inset-bottom)); }
+  .kennis__voet .wpk-knop { flex: 1 1 auto; }
+  .kennis__velden { grid-template-columns: minmax(0, 1fr); }
+  .kennis__stap { grid-template-columns: minmax(0, 1fr); gap: var(--ruimte-1); }
+  .kennis--pagina .kennis__paneel { min-height: 0; }
+  .kennis--pagina .kennis__voortgang { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kennis--offcanvas, .kennis__dim, .kennis__paneel, .kennis__voortgang > span, .kennis__keuzetekst, .kennis__teken, .kennis__teken::after, .kennis__sluit svg { transition: none !important; }
+  .kennis__scherm { animation: none; }
+  .kennis__keuze:hover .kennis__keuzetekst { transform: none; }
+}
+
+/* =========================================================================================
+   Kennismaking-pagina (/kennismaking) — kop, uitleg en contact links (sticky), formulier rechts.
+   Footer-v1 zonder CTA-deel: .site-voet--zonder-cta.
+   ========================================================================================= */
+.kennispagina { padding: calc(88px + clamp(40px, 6vw, 96px)) var(--goot) clamp(96px, 10vw, 152px); }
+.kennispagina__binnen { max-width: calc(var(--max-breedte) - 2 * var(--goot)); margin: 0 auto; display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "kop form" "info form"; column-gap: clamp(48px, 7vw, 128px); align-items: start; }
+.kennispagina__kop { grid-area: kop; }
+.kennispagina__info { grid-area: info; }
+.kennispagina__form { grid-area: form; position: sticky; top: 112px; }
+.kennispagina__kop .wpk-intro { margin-top: var(--ruimte-6); max-width: 34ch; }
+.kennispagina__tussenkop { margin: 64px 0 0; font-family: var(--font-display); font-stretch: 87.5%; font-variation-settings: "wdth" 87.5; font-weight: 600; font-size: clamp(24px, 20.5px + 0.94vw, 32px); line-height: 1.1; }
+.kennispagina .kennis__stappen { margin-top: var(--ruimte-6); }
+.kennispagina .kennis__stap a { color: var(--kleur-wit); font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 20px; }
+.site-voet--zonder-cta { padding-top: clamp(64px, 6vw, 96px); }
+.site-voet--zonder-cta .site-voet__kolommen { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (max-width: 1024px) {
+  .kennispagina__binnen { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kop" "form" "info"; row-gap: 48px; }
+  .kennispagina__form { position: static; }
+  .kennispagina__tussenkop { margin-top: 16px; }
+}
+
+/* =========================================================================================
+   Contact (7-12-2026) — pagina /contact + makkelijke contactroute (na meeting Kemal)
+   Alleen nieuwe regels met bestaande tokens; bestaande regels hierboven ongewijzigd.
+   .contact-pagina       /contact: kop + intro + Bel direct (rood) / App ons (wit) + verwijzing naar /kennismaking links,
+                         contactgegevens als specblad (kennis__stappen) rechts.
+   .contact-route__kaart Header-v4: bel en WhatsApp als tekstlinks in de menukaart (niet in de balk).
+   .contact-whatsapp     Whatsapp-v1: zwevende WhatsApp-knop rechtsonder (desktop).
+   .contact-balk         Actiebalk-v2Mobiel: naast Kennismaking plannen een vierkante Bel- en WhatsApp-knop (56px, balk niet hoger).
+   ========================================================================================= */
+.contact-pagina { padding: calc(88px + clamp(40px, 6vw, 96px)) var(--goot) clamp(96px, 10vw, 152px);
+  min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }  /* 12-12: schermvullend, footer pas na scrollen */
+.contact-pagina__binnen { width: 100%; max-width: calc(var(--max-breedte) - 2 * var(--goot)); margin: 0 auto; display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "kop blad" "knoppen blad" "ref blad"; column-gap: clamp(48px, 7vw, 128px); align-items: start; }
+.contact-pagina__kop { grid-area: kop; }
+.contact-pagina__kop .wpk-intro { margin-top: var(--ruimte-6); max-width: 34ch; }
+.contact-pagina__knoppen { grid-area: knoppen; display: flex; flex-wrap: wrap; gap: var(--ruimte-4); margin-top: 40px; }
+.contact-pagina__ref { grid-area: ref; margin-top: var(--ruimte-12); max-width: 40ch; }
+.contact-pagina__blad { grid-area: blad; margin: 0; }
+.contact-pagina .kennis__stap { align-items: baseline; }
+.contact-pagina .kennis__stap dd, .contact-pagina .kennis__stap dd a { font-family: var(--font-display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--kleur-wit); }
+@media (max-width: 1024px) {
+  .contact-pagina__binnen { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kop" "knoppen" "blad" "ref"; }
+  .contact-pagina__blad { margin-top: var(--ruimte-12); }
+}
+@media (max-width: 760px) {
+  .contact-pagina__knoppen { flex-direction: column; align-items: stretch; }
+  .contact-pagina__knoppen .wpk-knop { width: 100%; }
+  .contact-pagina .kennis__stap dd, .contact-pagina .kennis__stap dd a { font-size: 20px; }
+}
+
+/* Header-v4 menukaart: vijfde link (Contact); bel en WhatsApp als tekstlinks onder de knop (niet in de balk) */
+.site-kop--open .site-kop__links li:nth-child(5) { transition-delay: .4s; }
+.contact-route__kaart { display: flex; flex-wrap: wrap; gap: var(--ruimte-2) var(--ruimte-6); margin: var(--ruimte-6) 0 0; opacity: 0; transition: opacity .2s ease; }
+.site-kop--open .contact-route__kaart { opacity: 1; transition: opacity .35s ease .3s; }
+
+/* Actiebalk-v2Mobiel: Bel- en WhatsApp-knop naast de rode knop */
+.contact-balk { display: flex; gap: var(--ruimte-2); }
+.contact-balk .wpk-knop--rood { flex: 1 1 auto; width: auto; min-width: 0; padding: 0 var(--ruimte-4); }
+.contact-balk .contact-balk__knop { flex: none; width: 56px; padding: 0; background: var(--kleur-vlak); box-shadow: inset 0 0 0 1px var(--kleur-lijn-donker); }
+/* Zwevende WhatsApp-knop (Whatsapp-v1), rechtsonder op desktop; mobiel zit WhatsApp in de actiebalk.
+   Kleur volgt de ondergrond onder de knop: wit op donker en rood, asfalt op licht; hover rood met wit icoon. */
+/* 12-12-2026: twee knoppen naast elkaar, Bellen links en WhatsApp rechts (.contact-zweef) */
+.contact-zweef { position: fixed; right: var(--goot); bottom: var(--goot); z-index: 25; display: flex; gap: var(--ruimte-2); }
+.contact-zweef--los { position: relative; right: auto; bottom: auto; }
+.contact-whatsapp { width: 56px; padding: 0; }
+.contact-whatsapp svg { display: block; }
+.wpk-knop.contact-whatsapp:hover, .wpk-knop.contact-whatsapp:focus-visible { color: var(--kleur-wit); }
+.contact-whatsapp--op-rood { --knop-vul: var(--kleur-basis); }
+@media (max-width: 760px) {
+  .contact-zweef:not(.contact-zweef--los) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-route__kaart { transition: none !important; }
+}
+/* =========================================================================================
+   Motorkap (template part: motorkap) — Product-v4 (12-12-2026, Wal)
+   Donker. Het stappen-effect van Werkwijze-v2 op donker: kop en drie stappen links, rechts één vast beeld (sticky) tot de
+   rechter browserrand. De stap in het midden van het scherm wordt actief (JS) en wisselt het beeld; de panelen en hun
+   entree-animaties zijn die van Product-v3 (.product-paneel, .pvenster, .ontwerpen, .voorraad, .editorvenster).
+   Mobiel: het beeld plakt bovenin, de stappen schuiven eronder door.
+   ========================================================================================= */
+.motorkap { --product-h: min(620px, calc(100vh - 200px)); padding: clamp(96px, 60px + 6.5vw, 176px) 0; overflow-x: clip; }
+.motorkap__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 0 var(--goot); box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.motorkap__links { grid-column: 1 / span 5; }
+.motorkap .motorkap__kop { font-size: clamp(36px, 24px + 2.6vw, 64px); line-height: 1; text-wrap: balance; }
+.motorkap__stappen { list-style: none; margin: 0; padding: 0; }
+.motorkap__stap { min-height: clamp(340px, 62vh, 600px); display: flex; flex-direction: column; justify-content: center; gap: 20px; box-sizing: border-box; padding: 40px 0;
+  opacity: .28; transition: opacity .5s var(--ease); }
+.motorkap__stap.is-actief { opacity: 1; }
+.motorkap__label { margin: 0 0 -8px; color: var(--kleur-accent); font-variant-numeric: tabular-nums; }
+.motorkap__stapkop { margin: 0; font-family: var(--font-display); font-stretch: 87.5%; font-variation-settings: "wdth" 87.5; font-weight: 600;
+  font-size: clamp(34px, 30.5px + 0.94vw, 44px); line-height: 1.05; text-wrap: balance; color: var(--kleur-wit); }
+.motorkap__stap .wpk-tekst { max-width: 44ch; }
+.motorkap__rechts { grid-column: 7 / -1; align-self: stretch; }
+.motorkap__beeld { position: sticky; top: calc(50vh - var(--product-h) / 2 + 24px); height: var(--product-h); isolation: isolate;
+  margin-right: calc(-1 * (var(--goot) + max(0px, (100vw - var(--max-breedte)) / 2))); }
+/* Het beeld loopt nu tegen de rechter browserrand: daar recht, links afgerond */
+.motorkap .ontwerpen__voor { border-left: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-klein); }
+.motorkap .ontwerpen__achter, .motorkap .voorraad__venster, .motorkap .editorvenster { border-left: 1px solid var(--kleur-lijn-donker); border-right: 0;
+  border-radius: var(--hoek-klein) 0 0 var(--hoek-klein); }
+.motorkap .ontwerpen__telefoon { right: auto; left: 70%; }
+.motorkap-demo { height: 900px; overflow-y: auto; background: var(--kleur-basis); }
+@media (max-width: 760px) {
+  .motorkap { --product-h: 300px; }
+  .motorkap__binnen { display: flex; flex-direction: column; }
+  .motorkap__links { display: contents; }
+  .motorkap .motorkap__kop { order: 1; margin-bottom: 32px; }
+  .motorkap__rechts { order: 2; position: sticky; top: 72px; z-index: 1; height: var(--product-h); padding-bottom: 16px; margin-right: calc(-1 * var(--goot)); background: var(--kleur-basis); }
+  .motorkap__beeld { position: relative; top: auto; height: 100%; margin-right: 0; }
+  .motorkap__stappen { order: 3; }
+  .motorkap__stap { min-height: 52vh; padding: 32px 0; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motorkap__stap { transition: none; }
+}
+
+/* =========================================================================================
+   Werkwijze als tabs (template part: werkwijze) — Werkwijze-v3 (12-12-2026, Wal)
+   Wit. De tabs van Product-v3 op licht: beeld links tot de browserrand (foto per stap, overvloeiend), kop en vijf stappen
+   rechts; klik of pijltjestoetsen. Label "Stap 01" boven elke stapnaam; knop Kennismaking plannen onder de tabs.
+   ========================================================================================= */
+.product--licht .product-tab { border-bottom-color: var(--kleur-lijn-licht); }
+.product--licht .product-tab:last-child { border-bottom-color: transparent; }
+.product--licht .product-tab__knop { color: var(--kleur-staal-licht); }
+.product--licht .product-tab__knop:hover { color: var(--kleur-basis); }
+.product--licht .product-tab.is-actief .product-tab__knop { color: var(--kleur-basis); }
+.product--licht .product-tab__lijn i { background: var(--kleur-accent-diep); }
+.werkstap__label { display: block; margin-bottom: 6px; color: var(--kleur-accent-diep); font-variant-numeric: tabular-nums; }
+.werkstap__naam { display: block; }
+.werkstap__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 var(--hoek-kaart) var(--hoek-kaart) 0; }
+.werkstap__slot { margin-top: 40px; }
+@media (max-width: 760px) {
+  .werkstap__slot { order: 4; grid-column: 1 / -1; }
+  .werkstap__slot .wpk-knop { width: 100%; }
+}
