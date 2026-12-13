@@ -1,6 +1,6 @@
 # webpk.nl — notities voor de bouwer
 
-Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 13-12-2026 stond.
+Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 13-12-2026 stond (tweede ronde, middag).
 
 ## Pagina's
 
@@ -18,7 +18,7 @@ Ontbreekt nog: casedetail (de kaarten linken naar `#`), privacy, voorwaarden, in
 ## Opbouw
 
 - `assets/css/webpk.css`: de gedeelde stylesheet uit het canvas, ongewijzigd (alleen de fontpaden).
-- `assets/css/onderdelen.css`: stijlen die in het canvas nog inline per onderdeel stonden ("naar webpk.css bij de volgende stylesheet-ronde").
+- `assets/css/onderdelen.css`: wat in het canvas nog inline staat (paginaovergang bij binnenkomen). De rest zit sinds deze ronde in `webpk.css`.
 - `assets/js/webpk.js`: al het gedrag in één bestand.
 - Header, footer, actiebalk, zwevende bel/WhatsApp-knoppen en het kennismaking-offcanvas staan op elke pagina in de HTML.
 - De pagina scrolt in `.pagina` (100vh, overflow auto), net als in het canvas. In de bouw: gewoon het venster laten scrollen.
@@ -30,7 +30,7 @@ Ontbreekt nog: casedetail (de kaarten linken naar `#`), privacy, voorwaarden, in
 - Header: sticky; na 8 px scrollen wijken de menu-items voor de hamburger, de menukaart groeit uit de knop. Sluit met Esc, de dim, of terug naar boven.
 - Hero: video op 38% dekking (mobiel 854, desktop 1280), pauzeknop rechtsonder; de kopfoto opent in 1,1 s na 0,35 s.
 - Belofte: voor-en-na van Mutekey Motors in een browservenster. Wisselt vanzelf als het in beeld is (oud 1,6 s, nieuw 2,4 s), schuine veeg van 0,7 s. Pauzeknop.
-- Motorkap: de stap die het midden van het scherm passeert (mobiel op 70%) wordt actief en wisselt het beeld rechts. De editorvideo speelt alleen bij stap 3.
+- Motorkap: op desktop wordt de stap die het midden van het scherm passeert actief en wisselt het beeld rechts. Mobiel geen scroll-effect: stap en beeld staan om en om onder elkaar. De editorvideo speelt alleen bij stap 3.
 - Werkwijze: vijf tabs, klik of pijltjes/Home/End.
 - Cases: rode pill "Bekijk case" volgt de muis (alleen met muis), parallax ±7% op de foto's.
 - Pakketten: wazige hero-video achter de kaarten; kaart 6 px omhoog bij hover.

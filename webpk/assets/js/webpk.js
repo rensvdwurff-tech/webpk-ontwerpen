@@ -142,7 +142,7 @@
       if (a === actief) return;
       actief = a;
       stappen.forEach(function (s, i) { s.classList.toggle('is-actief', i === a); });
-      panelen.forEach(function (p, i) { p.classList.toggle('is-actief', i === a); p.setAttribute('aria-hidden', i === a ? 'false' : 'true'); });
+      panelen.forEach(function (p, i) { p.classList.toggle('is-actief', i === a); });
       if (editor && !stil) {
         if (a === 2) { editor.muted = true; var pr = editor.play(); if (pr && pr.catch) pr.catch(function () {}); }
         else editor.pause();
