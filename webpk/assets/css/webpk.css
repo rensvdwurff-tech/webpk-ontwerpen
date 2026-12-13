@@ -845,6 +845,10 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .motorkap .product-paneel { position: relative; inset: auto; align-self: stretch; height: var(--product-h); opacity: 1; visibility: visible; transform: none; transition: none; }
   .motorkap .product-paneel, .motorkap .product-paneel * { animation: none !important; }
   .motorkap .ontwerpen__achter, .motorkap .voorraad__venster, .motorkap .editorvenster { border-right: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-klein); }
+  /* editorvideo heel in beeld: het venster volgt de verhouding van de video (1088x888) in plaats van 300px hoog (13-12) */
+  .motorkap .product-paneel--editor { height: auto; }
+  .motorkap .editorvenster { height: auto; }
+  .motorkap .editorvenster video { position: static; height: auto; aspect-ratio: 1088 / 888; }
   /* het voorraadvenster past in 300px: drie kaarten op een rij, zonder meta */
   .motorkap .voorraad__site { padding: 14px 14px 16px; }
   .motorkap .voorraad__sitekop { margin-bottom: 10px; }
