@@ -12,12 +12,3 @@ html,body{background:#0b0b0c}
 a{color:inherit}
 a:hover{color:inherit}
 
-/* 15-12-2026 Betaaltoggle Automaat: pil-schakelaar op de donkere kaart (zoals Pakketten-v1 in het canvas) */
-.pakketkaart__betaal{display:inline-flex;align-self:flex-start;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0 0 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-.pakketkaart__betaalknop{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.72);font:500 15px/1 var(--font-sans);cursor:pointer;transition:background .3s,color .3s}
-.pakketkaart__betaalknop:hover{color:#fff}
-.pakketkaart__betaalknop[aria-pressed="true"]{background:#fff;color:var(--kleur-basis)}
-.pakketkaart__betaalknop:focus-visible{outline:2px solid #e73331;outline-offset:2px}
-.pakketkaart__korting{font-size:12px;font-weight:600;opacity:.75}
-.pakketkaart__contract{margin:8px 0 0;color:rgba(255,255,255,.6)}
-@media (prefers-reduced-motion: reduce){.pakketkaart__betaalknop{transition:none}}
