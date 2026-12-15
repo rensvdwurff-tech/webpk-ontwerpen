@@ -43,7 +43,7 @@ Ontbreekt nog: casedetail (de kaarten linken naar `#`), privacy, voorwaarden, in
 - Telefoon/WhatsApp is 06 25 12 53 59 (echt nummer, 15-12). Adres Garagestraat 12 Amersfoort en KvK 12345678 op Contact zijn ook fictief.
 - Cases: Mutekey Motors en Auto Studio Beesd zijn echte dealers; Polderweg Occasions en Occasioncentrum Kade zijn verzonnen.
 - Voorraadkaarten in Motorkap (auto's, prijzen, kilometers) zijn voorbeeld.
-- Teksten tussen haken, zoals `[1 werkdag]`, `[45 minuten]`, moeten nog ingevuld worden.
+- Er staan geen teksten tussen haken meer (15-12).
 - Formulieren versturen niets. In de bouw: één endpoint voor het offcanvas, de pagina en de footer, met een veld `bron`.
 
 ## Bekend
