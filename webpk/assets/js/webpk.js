@@ -394,4 +394,19 @@
       else if (!e.shiftKey && a === laatste) { e.preventDefault(); eersteEl.focus(); }
     });
   });
+
+  // Betaaltoggle Automaat (15-12-2026): per jaar € 799 of per maand € 75; het blijft een jaarcontract
+  var prijzen = { jaar: ['€ 799', 'per jaar, excl. btw'], maand: ['€ 75', 'per maand, excl. btw'] };
+  $$('.pakketkaart__betaal').forEach(function (groep) {
+    var kaart = groep.closest('.pakketkaart');
+    var knoppen = $$('[data-betaal]', groep);
+    knoppen.forEach(function (k) {
+      k.addEventListener('click', function () {
+        var p = prijzen[k.dataset.betaal];
+        knoppen.forEach(function (b) { b.setAttribute('aria-pressed', b === k ? 'true' : 'false'); });
+        $('.pakketkaart__bedrag', kaart).textContent = p[0];
+        $('.pakketkaart__per', kaart).textContent = p[1];
+      });
+    });
+  });
 })();

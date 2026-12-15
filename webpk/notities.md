@@ -1,6 +1,6 @@
 # webpk.nl — notities voor de bouwer
 
-Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 13-12-2026 stond (vierde ronde).
+Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 13-12-2026 stond (vierde ronde), bijgewerkt op 15-12-2026.
 
 ## Pagina's
 
@@ -40,14 +40,14 @@ Ontbreekt nog: casedetail (de kaarten linken naar `#`), privacy, voorwaarden, in
 
 ## Voorbeeldinhoud (nog niet echt)
 
-- Telefoon/WhatsApp 06 12 54 24 67 is fictief (staat zo in het canvas). Adres Garagestraat 12 Amersfoort en KvK 12345678 op Contact zijn ook fictief.
+- Telefoon/WhatsApp is 06 25 12 53 59 (echt nummer, 15-12). Adres Garagestraat 12 Amersfoort en KvK 12345678 op Contact zijn ook fictief.
 - Cases: Mutekey Motors en Auto Studio Beesd zijn echte dealers; Polderweg Occasions en Occasioncentrum Kade zijn verzonnen.
 - Voorraadkaarten in Motorkap (auto's, prijzen, kilometers) zijn voorbeeld.
-- Teksten tussen haken, zoals `[1 werkdag]`, `[45 minuten]` en `[telefoon]`, moeten nog ingevuld worden.
+- Teksten tussen haken, zoals `[1 werkdag]`, `[45 minuten]`, moeten nog ingevuld worden.
 - Formulieren versturen niets. In de bouw: één endpoint voor het offcanvas, de pagina en de footer, met een veld `bron`.
 
 ## Bekend
 
 - Op 768 breed staat het hoofdmenu krap tegen het logo (de hamburger komt pas onder 760). Zelfde als in het canvas.
 - Onder de footer staat een donkere strook: de wrapper van de zwevende knoppen heeft 40 px padding. Zelfde als in het canvas.
-- Pakketten: naast Automaat staat een kaart "Sport — Binnenkort", en een uurtarief voor extra feedbackrondes staat op drie plekken (pakketkaarten, FAQ, werkwijze stap 2). De Hexon-kosten staan niet in de FAQ. Zo overgenomen uit het canvas op verzoek van Wal; nog af te stemmen met Rens.
+- Pakketten: alleen Automaat is te kiezen (geen handgeschakeld pakket meer: wij doen de aanpassingen, maar je kunt ze ook zelf doen). Op de Automaat-kaart wissel je tussen betalen per jaar (€ 799, bespaar € 101) en per maand (€ 75); het blijft altijd een jaarcontract, jaarlijks opzegbaar. Daarnaast staat een kaart "Sport+ — Binnenkort", en een uurtarief voor extra feedbackrondes staat op drie plekken (pakketkaarten, FAQ, werkwijze stap 2). De Hexon-kosten staan niet in de FAQ. Zo overgenomen uit het canvas op verzoek van Wal; nog af te stemmen met Rens.
