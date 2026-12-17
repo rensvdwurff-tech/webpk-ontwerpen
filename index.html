@@ -12,7 +12,6 @@
 <style>
 html,body{background:var(--kleur-basis)}
 .zoek{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--ruimte-16) var(--goot);text-align:center}
-.zoek__logo{width:clamp(120px,10vw + 80px,180px);height:auto;margin-bottom:var(--ruimte-12)}
 .zoek__kop{max-width:14ch}
 .zoek__intro{margin-top:var(--ruimte-4);max-width:36ch}
 .zoek__form{display:flex;gap:var(--ruimte-2);width:100%;max-width:560px;margin-top:var(--ruimte-8)}
@@ -24,8 +23,31 @@ html,body{background:var(--kleur-basis)}
 </style>
 </head>
 <body>
+<div class="site-kop--vast site-kop site-kop--klein" style="font-family: var(--font-sans)">
+  <div class="site-kop__dim "></div>
+  <div class="site-kop__binnen">
+    <header class="site-kop__balk">
+      <a class="site-kop__logo" href="webpk/" aria-label="Webpk, naar home"><img src="webpk/assets/beeld/logo-webpk.svg" alt="webpk"></a>
+      <div class="site-kop__kaart" id="menukaart4" role="dialog" aria-label="Menu">
+        <div class="site-kop__kaartkop">
+          <p class="wpk-klein">Menu</p>
+        </div>
+        <ul class="site-kop__links">
+          <li><a class="site-kop__link" href="webpk/">Home</a></li>
+          <li><a class="site-kop__link" href="webpk/pakketten.html">Pakketten</a></li>
+          <li><a class="site-kop__link" href="webpk/cases.html">Cases</a></li>
+          <li><a class="site-kop__link" href="webpk/over-ons.html">Over ons</a></li>
+          <li><a class="site-kop__link" href="webpk/contact.html">Contact</a></li>
+        </ul>
+        <a class="wpk-knop wpk-knop--rood" href="webpk/kennismaking.html" data-kennismaking="" aria-label="Kennismaking plannen"><span class="knop-rol" aria-hidden="true"><span style="--i:0">K</span><span style="--i:1">e</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">i</span><span style="--i:5">s</span><span style="--i:6">m</span><span style="--i:7">a</span><span style="--i:8">k</span><span style="--i:9">i</span><span style="--i:10">n</span><span style="--i:11">g</span><span style="--i:12"> </span><span style="--i:13">p</span><span style="--i:14">l</span><span style="--i:15">a</span><span style="--i:16">n</span><span style="--i:17">n</span><span style="--i:18">e</span><span style="--i:19">n</span></span></a>
+        <p class="contact-route__kaart wpk-klein"><a class="wpk-link" href="tel:+31625125359">Bel 06 25 12 53 59</a><a class="wpk-link" href="https://wa.me/31625125359">WhatsApp</a></p>
+      </div>
+      <button class="site-kop__hamburger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menukaart4"><span class="site-kop__streepjes" aria-hidden="true"><span class="site-kop__lijn site-kop__lijn--1"></span><span class="site-kop__lijn site-kop__lijn--2"></span></span></button>
+    </header>
+    
+  </div>
+</div>
 <main class="zoek wpk-vlak-donker">
-  <img class="zoek__logo" src="webpk/assets/beeld/logo-webpk.svg" alt="webpk">
   <h1 class="wpk-h1 zoek__kop">Bekijk je ontwerp</h1>
   <p class="wpk-intro zoek__intro">Vul de naam van je bedrijf in.</p>
   <form class="zoek__form" id="zoek" role="search" novalidate>
@@ -52,6 +74,17 @@ form.addEventListener('submit', function (e) {
   melding.textContent = 'We vinden geen ontwerp onder "' + veld.value.trim() + '". Controleer de spelling of vraag het ons.';
   veld.focus();
 });
+// Menukaart van de webpk-header (zelfde gedrag als webpk/assets/js/webpk.js).
+var kop = document.querySelector('.site-kop'), hamburger = document.querySelector('.site-kop__hamburger'), dim = document.querySelector('.site-kop__dim');
+function menu(open) {
+  kop.classList.toggle('site-kop--open', open);
+  dim.classList.toggle('site-kop__dim--aan', open);
+  hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  hamburger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+}
+hamburger.addEventListener('click', function () { menu(!kop.classList.contains('site-kop--open')); });
+dim.addEventListener('click', function () { menu(false); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kop.classList.contains('site-kop--open')) { menu(false); hamburger.focus(); } });
 </script>
 </body>
 </html>
