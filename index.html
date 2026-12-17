@@ -4,25 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Webpk — ontwerpen</title>
+<title>Webpk — jouw ontwerp</title>
+<link rel="icon" href="webpk/assets/beeld/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="webpk/assets/beeld/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="webpk/assets/beeld/apple-touch-icon.png">
+<link rel="stylesheet" href="webpk/assets/css/webpk.css">
 <style>
-body{margin:0;padding:48px 24px;background:#0b0b0c;color:#fff;font:16px/1.5 system-ui,sans-serif}
-main{max-width:640px;margin:0 auto}
-h1{font-size:28px;margin:0 0 24px}
-ul{list-style:none;margin:0;padding:0}
-li{border-top:1px solid #2a2a2e;padding:16px 0}
-a{color:#fff}
-a:focus-visible{outline:2px solid #e73331;outline-offset:2px}
-span{color:#8a8a8f}
+html,body{background:var(--kleur-basis)}
+.zoek{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--ruimte-16) var(--goot);text-align:center}
+.zoek__logo{width:clamp(120px,10vw + 80px,180px);height:auto;margin-bottom:var(--ruimte-12)}
+.zoek__kop{max-width:14ch}
+.zoek__intro{margin-top:var(--ruimte-4);max-width:36ch}
+.zoek__form{display:flex;gap:var(--ruimte-2);width:100%;max-width:560px;margin-top:var(--ruimte-8)}
+.zoek__veld{flex:1;min-width:0;height:56px;box-sizing:border-box;padding:0 var(--ruimte-4);border:1px solid var(--kleur-vlak-hoog);border-radius:var(--hoek-klein);background:var(--kleur-vlak);color:var(--kleur-wit);font:500 18px/1 var(--font-sans)}
+.zoek__veld::placeholder{color:var(--kleur-staal)}
+.zoek__veld:focus-visible{outline:2px solid var(--kleur-accent);outline-offset:2px;border-color:var(--kleur-accent)}
+.zoek__melding{min-height:1.45em;margin-top:var(--ruimte-4);color:var(--kleur-tekst-donker-zacht)}
+@media (max-width:480px){.zoek__form{flex-direction:column}.zoek__veld{flex:none}.zoek__form .wpk-knop{width:100%}}
 </style>
 </head>
 <body>
-<main>
-<h1>Webpk — ontwerpen</h1>
-<ul>
-<li><a href="webpk/">webpk.nl</a> <span>— de site van Webpk</span></li>
-<li><a href="autostudio-beesd/">Auto Studio Beesd</a> <span>— Home</span></li>
-</ul>
+<main class="zoek wpk-vlak-donker">
+  <img class="zoek__logo" src="webpk/assets/beeld/logo-webpk.svg" alt="webpk">
+  <h1 class="wpk-h1 zoek__kop">Bekijk je ontwerp</h1>
+  <p class="wpk-intro zoek__intro">Vul de naam van je bedrijf in, bijvoorbeeld autostudio beesd.</p>
+  <form class="zoek__form" id="zoek" role="search" novalidate>
+    <label class="wpk-klein" for="naam" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Bedrijfsnaam</label>
+    <input class="zoek__veld" id="naam" name="naam" type="text" autocomplete="organization" autocapitalize="none" spellcheck="false" placeholder="Bedrijfsnaam" required>
+    <button class="wpk-knop wpk-knop--rood" type="submit" aria-label="Zoeken"><span class="knop-rol" aria-hidden="true"><span style="--i:0">Z</span><span style="--i:1">o</span><span style="--i:2">e</span><span style="--i:3">k</span><span style="--i:4">e</span><span style="--i:5">n</span></span></button>
+  </form>
+  <p class="wpk-klein zoek__melding" id="melding" role="status" aria-live="polite"></p>
 </main>
+<script>
+// Mapnamen van de ontwerpen. Een nieuw ontwerp krijgt hier een regel (de mapnaam is het adres).
+var ontwerpen = ['webpk', 'autostudio-beesd'];
+// Vergelijk zonder spaties, leestekens, hoofdletters en accenten: "Auto Studio Beesd!" vindt autostudio-beesd.
+function kaal(tekst) {
+  return tekst.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'en').replace(/[^a-z0-9]/g, '');
+}
+var form = document.getElementById('zoek'), veld = document.getElementById('naam'), melding = document.getElementById('melding');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var gezocht = kaal(veld.value);
+  if (!gezocht) { melding.textContent = 'Vul eerst je bedrijfsnaam in.'; veld.focus(); return; }
+  var map = ontwerpen.find(function (m) { return kaal(m) === gezocht; });
+  if (map) { location.href = map + '/'; return; }
+  melding.textContent = 'We vinden geen ontwerp onder "' + veld.value.trim() + '". Controleer de spelling of vraag het ons.';
+  veld.focus();
+});
+</script>
 </body>
 </html>
