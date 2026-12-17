@@ -7,7 +7,7 @@
 - Accentkleur Cognac `#8A4B2C` (prijzen, sterren).
 - Header: logo in het midden, links WhatsApp en bellen, rechts "Collectie" en een hamburger. Het menu is schermvullend glas, zonder foto.
 - Over ons: parallax op de achtergrondfoto. Scroll-effecten: "Modern".
-- Mobiel breekpunt: 760px. Onder 760px verdwijnen de USP-balk en de desktop-pijlen, en verschijnt onderaan een vaste actiebalk (Bekijk collectie, bellen, WhatsApp).
+- Mobiel breekpunt: 760px. Onder 760px verdwijnen de USP-balk en de desktop-pijlen, en verschijnt onderaan een vaste actiebalk (Bekijk collectie, bellen, WhatsApp). Die schuift pas omhoog als je voorbij "Net binnen in Beesd" bent gescrold.
 
 ## Beweging
 - Hero: video zoomt in 1,8 s van 108% naar 100%, kop komt in 0,9 s omhoog.

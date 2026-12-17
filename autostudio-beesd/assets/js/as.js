@@ -44,6 +44,9 @@
     var vorige = kopY == null ? y : kopY;
     if (Math.abs(y - vorige) > 4) kop.classList.toggle('as-kop--weg', y > vorige && y > 120 && !kop.classList.contains('as-kop--open'));
     if (Math.abs(y - vorige) > 4 || kopY == null) kopY = y;
+    // mobiele actiebalk pas tonen als de collectie-sectie voorbij is
+    var n = document.querySelector('[aria-labelledby="nieuw-titel"]'), b = document.querySelector('.as-balk');
+    if (n && b) b.classList.toggle('as-balk--aan', n.getBoundingClientRect().bottom < 0);
   }
 
   var raf;
