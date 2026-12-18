@@ -60,7 +60,6 @@
 /* =========================================================================================
    Basis
    ========================================================================================= */
-.sc-host { min-width: 0; }
 body { margin: 0; font-family: var(--font-sans); color: var(--kleur-basis); background: var(--kleur-wit); }
 
 /* Koppen en tekst (vloeiend tussen 375 en 1440 px) */
@@ -89,6 +88,15 @@ body { margin: 0; font-family: var(--font-sans); color: var(--kleur-basis); back
 .wpk-vlak-licht .wpk-tekst, .wpk-vlak-wit .wpk-tekst { color: var(--kleur-tekst-licht-zacht); }
 .wpk-vlak-rood { background: var(--kleur-accent); color: var(--kleur-wit); }
 .wpk-vlak-rood .wpk-tekst, .wpk-vlak-rood .wpk-intro, .wpk-vlak-rood .wpk-secundair { color: var(--kleur-basis); }
+/* Pagina: scrolt in .pagina (in de bouw: gewoon het venster). Binnenkomen: fade en opschuiven; weggaan staat bij "Paginaovergang weggaan". */
+[hidden] { display: none !important; }
+html, body { background: var(--kleur-basis); }
+a, a:hover { color: inherit; }
+.pagina { height: 100vh; overflow-y: auto; background: var(--kleur-basis); animation: pagina-in .5s cubic-bezier(.2,.7,.2,1) both; }
+.pagina .site-main { animation: pagina-op .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pagina-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pagina-op { from { transform: translateY(16px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pagina, .pagina .site-main { animation: none; } }
 
 /* =========================================================================================
    Links — onderstreping-animatie (ref. Osmo underline link)
@@ -148,7 +156,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--kleur-basis); back
    Knop — afgerond, alleen tekst (Knop-v4).
    Hover (ref. Osmo button): een kleurvlak schuift schuin van onder in en trekt recht; de tekst rolt als geheel omhoog
    en komt terug in de nieuwe tekstkleur. Wit en asfalt -> rood; rood op licht -> asfalt; rood op donker -> wit.
-   Opmaak: <a class="wpk-knop wpk-knop--rood" aria-label="Tekst"><span class="knop-rol" aria-hidden="true"><span style="--i:0">T</span>…</span></a>
+   Opmaak: <a class="wpk-knop wpk-knop--rood">Tekst</a>; webpk.js zet de tekst in losse letters in een .knop-rol (aria-hidden) en geeft de knop een aria-label.
    ========================================================================================= */
 .wpk-knop { --knop-vul: var(--kleur-accent); --knop-tekst-na: var(--kleur-wit);
   position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 26px; box-sizing: border-box;
@@ -257,6 +265,11 @@ button.wpk-knop { border: 0; margin: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .site-kop__menu, .site-kop__hamburger, .site-kop__lijn, .site-kop__kaart, .site-kop__kaartkop { transition: none !important; }
 }
+.site-kop__balk > nav { margin-left: auto; }
+/* 18-12 (Wal): Klantportaal als secundaire knop in de menukaart: omlijnd asfalt op wit, hover vult asfalt (Wal). */
+/* 18-12 (Wal): tot 1024px past het menu niet naast het logo (op 768 viel de knop van het scherm): daar altijd de hamburger, net als op mobiel. */
+@media (max-width:1024px){.site-kop__menu{display:none}.site-kop__hamburger{opacity:1;visibility:visible;transform:none}}
+.site-kop__kaart > .site-kop__portaal{--knop-vul:var(--kleur-basis);--knop-tekst-na:var(--kleur-wit);margin-top:8px;background:transparent;color:var(--kleur-basis);box-shadow:inset 0 0 0 1.5px var(--kleur-basis)}
 
 /* =========================================================================================
    Hero (template part: hero) — Hero-v3
@@ -281,6 +294,9 @@ button.wpk-knop { border: 0; margin: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .hero__video { display: none; }
 }
+.hero__binnen { padding-top: 88px; }
+.hero__pauze { position: absolute; right: var(--goot); bottom: 28px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  background: transparent; color: var(--kleur-wit); border: 1px solid var(--kleur-lijn-donker); border-radius: var(--hoek-knop-rond); cursor: pointer; }
 
 /* =========================================================================================
    Belofte (template part: belofte) — Belofte-v2
@@ -498,6 +514,13 @@ button.wpk-knop { border: 0; margin: 0; cursor: pointer; }
   .casekaart__foto, .casekaart::before, .casekaart__labels li,   .casekaart__foto { translate: none; }
   .casekaart:hover .casekaart__foto, .casekaart:focus-visible .casekaart__foto { scale: 1; }
 }
+/* 18-12 (Wal): mobiel was de kaart staand (.82) en viel de liggende screenshot aan beide kanten weg; nu de hele screenshot (2880x1960) met naam en labels eronder. */
+@media (max-width:760px){
+.caseuitlicht .casekaart{aspect-ratio:auto;padding:calc(100% * 1960 / 2880 + 16px) 0 4px;background:none;border-radius:0;overflow:visible}
+.caseuitlicht .casekaart__foto{top:0;height:auto;aspect-ratio:2880 / 1960;translate:none;border-radius:var(--hoek-kaart)}
+.caseuitlicht .casekaart::before{display:none}
+.caseuitlicht .casekaart__naam{position:static;font-size:30px}
+}
 
 /* =========================================================================================
    Actiebalk (alleen mobiel) — Actiebalk-v2
@@ -603,6 +626,13 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .site-voet__onder { flex-direction: column; }
   .site-voet { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }   /* ruimte voor de vaste actiebalk */
 }
+/* 18-12 (Wal): onderregel uitlijnen. Desktop: copyright op één lijn met Klantportaal en de links. Mobiel: Klantportaal op een eigen regel, Privacy en Voorwaarden samen eronder. */
+@media (min-width:761px){.site-voet__onder{align-items:center}}
+/* 18-12 (Wal): Privacy en Voorwaarden naast het copyright, Klantportaal als donkere knop rechts. */
+.site-voet__juridisch{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ruimte-2) var(--ruimte-8)}
+.site-voet__juridisch p{margin:0}
+/* 18-12 (Wal): hoverlijn onder Privacy/Voorwaarden liep door de letters (bottom 9px hoort bij 14px padding, hier 4px). */
+.site-voet__onder .nav__link::after{bottom:1px}
 
 /* =========================================================================================
    Kennismaking (template part: kennismaking) — Kennismaking-v1, 30-11-2026
@@ -722,6 +752,8 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .kennis__scherm { animation: none; }
   .kennis__keuze:hover .kennis__keuzetekst { transform: none; }
 }
+.kennis__form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.kennis__veld[data-anders] { margin-top: 20px; }
 
 /* =========================================================================================
    Kennismaking-pagina (/kennismaking) — kop, uitleg en contact links (sticky), formulier rechts.
@@ -799,6 +831,12 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .contact-route__kaart { transition: none !important; }
 }
+/* 18-12 (Wal): Inloggen is altijd de knop Klantportaal (als Footer-v1). Hoverlijn onder Privacy/Voorwaarden liep door de letters; zelfde regel als Footer-v1. */
+/* 18-12 (Wal): onderregel gelijk aan Footer-v1: Privacy en Voorwaarden naast het copyright, Klantportaal rechts (hier omlijnd wit, op zwart). */
+@media (max-width:760px){.contact-onder .site-voet__onder{gap:16px}}
+/* Omlijnde witte knop op donker (Klantportaal op /contact) */
+.wpk-knop--omlijnd { background: transparent; box-shadow: inset 0 0 0 1.5px var(--kleur-wit); }
+
 /* =========================================================================================
    Motorkap (template part: motorkap) — Product-v4 (12-12-2026, Wal)
    Donker. Het stappen-effect van Werkwijze-v2 op donker: kop en drie stappen links, rechts één vast beeld (sticky) tot de
@@ -870,6 +908,55 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
 }
 @media (prefers-reduced-motion: reduce) {
   .motorkap__stap { transition: none; }
+}
+
+/* =========================================================================================
+   Jaarbedrag (template part: jaarbedrag) — Jaarbedrag-v1 (18-12-2026): kop links, intro rechts, vijf kaarten op een tijdlijn; mobiel swipe-kaarten
+   ========================================================================================= */
+.jaar{padding:var(--sectie-ruimte) 0;overflow:hidden}
+.jaar__binnen{max-width:var(--max-breedte);margin:0 auto;padding:0 var(--goot);box-sizing:border-box;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:64px;align-items:start}
+.jaar__kop{grid-column:1 / span 6;margin:0;text-wrap:balance}
+.jaar__rechts{grid-column:8 / -1;display:flex;flex-direction:column;gap:16px;padding-top:var(--asym-verschuiving)}
+.jaar__rechts .wpk-intro{max-width:40ch}
+.jaar__noot{color:var(--kleur-staal-licht)}
+.jaar__lijst{grid-column:1 / -1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.jaar__item{display:flex;flex-direction:column;gap:16px}
+/* tijdlijn: stippel = eenmalig (eerste jaar), doorgetrokken = elk jaar, de laatste loopt door tot de schermrand */
+.jaar__spoor{position:relative;height:44px}
+.jaar__label{position:absolute;left:0;top:0;color:var(--kleur-staal-licht)}
+.jaar__spoor::before{content:"";position:absolute;left:0;right:-16px;top:37px;height:0;border-top:2px solid var(--kleur-basis);z-index:1}
+.jaar__item:nth-child(2) .jaar__spoor::before{left:-8px}
+.jaar__item--start .jaar__spoor::before{border-top-style:dotted;left:6px;right:-8px}
+/* twee rode punten: begin en einde van het eerste jaar; de lijn loopt door hun midden (lijn 37-39px, punt 32-44px) */
+.jaar__punt,.jaar__item--start .jaar__spoor::after{position:absolute;top:32px;width:12px;height:12px;border-radius:50%;background:var(--kleur-accent);z-index:2}
+.jaar__punt{left:0}
+.jaar__item--start .jaar__spoor::after{content:"";right:-14px}
+.jaar__item:last-child .jaar__spoor::before{right:-100vw}
+.jaar__kaart{flex:1;background:var(--kleur-wit);border-radius:var(--hoek-kaart);padding:24px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.jaar__item--start .jaar__kaart{position:relative;overflow:hidden;background:var(--kleur-basis);color:var(--kleur-wit)}
+.jaar__item--start .jaar__kaart .wpk-tekst{color:var(--kleur-tekst-donker-zacht)}
+.jaar__item--start .jaar__icoon{color:var(--kleur-accent)}
+/* glans: een schuine lichtstreep schuift één keer over de donkere kaart als het blok in beeld komt; niet bij reduced motion */
+.jaar__item--start .jaar__kaart::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-110%)}
+.jaar--glans .jaar__item--start .jaar__kaart::after{animation:jaar-glans 7s cubic-bezier(.2,.7,.2,1) .3s 4}
+@keyframes jaar-glans{0%{transform:translateX(-110%)}20%,100%{transform:translateX(110%)}}
+@media (prefers-reduced-motion:reduce){.jaar--glans .jaar__item--start .jaar__kaart::after{animation:none}}
+.jaar__icoon{width:32px;height:32px;color:var(--kleur-accent-diep);margin-bottom:8px}
+.jaar__kaart .wpk-h3{font-size:24px}
+.jaar__kaart .wpk-tekst{max-width:none;font-size:16px;line-height:1.5;hyphens:auto;overflow-wrap:break-word}
+@media (max-width:1100px){.jaar__kop{grid-column:1 / -1}.jaar__rechts{grid-column:1 / -1;padding-top:0}}
+@media (max-width:1100px) and (min-width:761px){.jaar__lijst{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}}
+@media (max-width:760px){
+.jaar__binnen{grid-template-columns:minmax(0,1fr);row-gap:40px}
+/* mobiel: swipe-kaarten tot de schermrand, de volgende half in beeld; de tijdlijn schuift mee; niets speelt vanzelf */
+.jaar__lijst{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--goot));padding:0 var(--goot) 8px;scroll-padding:0 var(--goot);scrollbar-width:none}
+.jaar__lijst::-webkit-scrollbar{display:none}
+.jaar__item{flex:0 0 78%;scroll-snap-align:start}
+.jaar__spoor::before{right:-12px}
+.jaar__item:nth-child(2) .jaar__spoor::before{left:-6px}
+.jaar__item--start .jaar__spoor::before{right:-6px}
+.jaar__item--start .jaar__spoor::after{right:-12px}
+.jaar__item:last-child .jaar__spoor::before{right:calc(-1 * var(--goot))}
 }
 
 /* =========================================================================================
@@ -1062,6 +1149,61 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .pakketten__regel{gap:16px;padding:24px 0}
   .pakketten--kort .wpk-knop,.pakketkaart__knop .wpk-knop{width:100%}
 }
+/* 18-12 (Wal): vergelijking standaardsite van je leverancier tegenover Webpk, opgezet als prijsvergelijking: witte tabel in een kader op mist, Webpk-kolom donker met logo,
+   iconen in plaats van kale tekst (rood vinkje = Webpk, grijs vinkje = gelijk, streepje = minder). Desktop: niets breekt af. Mobiel: label boven de twee waarden. */
+.vergelijking{background:var(--kleur-mist,#F3F3F4)}
+.vergelijking .pakketpagina__kopregel{display:block;text-align:center;margin-bottom:56px}
+.vergelijk__kader{max-width:1200px;margin:0 auto;background:var(--kleur-wit,#fff);border:1px solid #E4E4E7;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(11,11,12,.04),0 16px 48px -16px rgba(11,11,12,.14)}
+table.vergelijk{width:100%;max-width:none;margin:0;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;font-size:18px;line-height:1.4}
+.vergelijk th,.vergelijk td{padding:24px 28px;vertical-align:middle;border-bottom:1px solid #EDEDEF}
+.vergelijk thead td{width:30%;border-right:1px solid #EDEDEF}
+.vergelijk thead th{width:35%;padding-top:32px;padding-bottom:32px;font-weight:600;color:var(--kleur-basis,#0B0B0C)}
+.vergelijk tbody th{font-weight:600;color:var(--kleur-basis,#0B0B0C);border-right:1px solid #EDEDEF}
+.vergelijk td{color:var(--kleur-staal-licht,#6B6B70)}
+.vergelijk .vergelijk__wpk{background:var(--kleur-basis,#0B0B0C);color:var(--kleur-wit,#fff);border-bottom-color:rgba(255,255,255,.1)}
+.vergelijk__logo{display:block;height:30px;width:auto}
+.vergelijk tbody tr:last-child th,.vergelijk tbody tr:last-child td{border-bottom:0}
+.vergelijk tbody tr:hover th,.vergelijk tbody tr:hover td:not(.vergelijk__wpk){background:#FAFAFA}
+.vergelijk__waarde{display:flex;gap:14px;align-items:center}
+.vergelijk__teken{flex:0 0 24px;width:24px;height:24px}
+.vergelijk__meer{margin-top:40px;text-align:center}
+@media (min-width:901px){.vergelijk th,.vergelijk td{white-space:nowrap}}
+/* 18-12 (Wal): mobiel (optie B) met een schakelaar Standaardsite / Webpk; Webpk staat standaard aan. Eén kolom tegelijk over de volle breedte. */
+.vergelijk__schakel{display:none}
+/* 18-12 (Wal): vergelijking en FAQ liggen allebei op mist; alleen de ruimte boven de FAQ telt, anders dubbele sectieruimte */
+.vergelijking .pakketpagina__blok{padding-bottom:0}
+.vergelijking{display:flow-root}
+.vergelijk__meer{margin-bottom:0}
+@media (max-width:900px){
+  .vergelijking .pakketpagina__kopregel{text-align:left;margin-bottom:24px}
+  .vergelijk__schakel{display:flex;background:#E4E4E7;border-radius:999px;padding:4px;margin:0 0 12px}
+  .vergelijk__schakel button{flex:1;border:0;background:none;padding:12px 0;border-radius:999px;font:600 15px/1 var(--font-sans);color:#6B6B70;cursor:pointer;transition:background .25s,color .25s}
+  .vergelijk__schakel button[aria-pressed="true"]{background:var(--kleur-basis,#0B0B0C);color:var(--kleur-wit,#fff)}
+  .vergelijk__schakel button:focus-visible{outline:2px solid var(--kleur-accent);outline-offset:2px}
+  .vergelijk__kader{border-radius:20px;padding:4px 20px;box-shadow:none}
+  .vergelijk__kader--wpk{background:var(--kleur-basis,#0B0B0C);border-color:var(--kleur-basis,#0B0B0C)}
+  table.vergelijk{table-layout:auto;font-size:17px}
+  .vergelijk,.vergelijk tbody,.vergelijk tr,.vergelijk th,.vergelijk td{display:block;width:auto}
+  .vergelijk thead{display:none}
+  .vergelijk tr{padding:18px 0;border-bottom:1px solid #EDEDEF}
+  .vergelijk__kader--wpk .vergelijk tr{border-bottom-color:rgba(255,255,255,.12)}
+  .vergelijk tbody tr:last-child{border-bottom:0}
+  .vergelijk tbody th,.vergelijk tbody tr:hover th{padding:0 0 8px;border:0;background:none;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#8A8A8F}
+  .vergelijk td,.vergelijk tbody tr:hover td:not(.vergelijk__wpk){padding:0;border:0;background:none}
+  .vergelijk__kader--wpk td:not(.vergelijk__wpk),.vergelijk__kader:not(.vergelijk__kader--wpk) td.vergelijk__wpk{display:none}
+  .vergelijk__waarde{align-items:flex-start;gap:10px}
+  .vergelijk__teken{flex-basis:22px;width:22px;height:22px}
+  .vergelijk__meer{text-align:left;margin-top:28px}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.vergelijk__schakel button{transition:none}}
+/* 18-12 (Wal): vinkje bij de eerste regel, ook als de tekst over twee regels loopt */
+.pakketkaart__lijst li{align-items:start}
+/* 18-12 (Wal): divider in Sport+ tussen 'Alles uit Automaat' en de tools waar we aan werken */
+.pakketkaart__lijst li.pakketkaart__scheiding{display:flex;align-items:center;gap:12px;margin:6px 0;color:#8A8A8F;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+/* 18-12 (Wal): lege contractregel in Sport+ zodat de vinkjes van beide kaarten op dezelfde hoogte beginnen; op mobiel (kaarten onder elkaar) niet nodig */
+.pakketkaart__contract--leeg{visibility:hidden}
+@media (max-width:760px){.pakketkaart__contract--leeg{display:none}}
+.pakketkaart__scheiding::before,.pakketkaart__scheiding::after{content:"";flex:1;border-top:1px solid var(--kleur-lijn-donker,#2A2A2E)}
 
 /* =========================================================================================
    Pakketpagina /pakketten met veelgestelde vragen

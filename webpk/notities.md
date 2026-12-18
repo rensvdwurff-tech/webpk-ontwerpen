@@ -1,53 +1,57 @@
 # webpk.nl — notities voor de bouwer
 
-Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 13-12-2026 stond (vierde ronde), bijgewerkt op 15-12-2026.
+Omgezet uit het Claude Design-canvas "Webpk — website" zoals het op 18-12-2026 stond.
 
 ## Pagina's
 
-| Bestand | Pagina | Status in het canvas |
-|---|---|---|
-| `index.html` | Home | goedgekeurd; Belofte-v3, Product-v4 en Werkwijze-v3 nog ter keuze |
-| `pakketten.html` | Pakketten + FAQ | goedgekeurd |
-| `cases.html` | Cases | ter keuze |
-| `over-ons.html` | Over ons | foto's 12-12 |
-| `contact.html` | Contact | ter keuze |
-| `kennismaking.html` | Kennismaking (zes vragen) | goedgekeurd |
+| Bestand | Pagina |
+|---|---|
+| `index.html` | Home |
+| `pakketten.html` | Pakketten, vergelijking en FAQ |
+| `cases.html` | Cases |
+| `over-ons.html` | Over ons |
+| `contact.html` | Contact |
+| `kennismaking.html` | Kennismaking (zes vragen) |
 
-Ontbreekt nog: casedetail (de kaarten linken naar `#`), privacy, voorwaarden, inloggen.
+Wat goedgekeurd is, staat niet in deze repo: dat beslist Rens.
+
+Ontbreekt nog: casedetail (de kaarten linken naar `#`, de cursor zegt "Binnenkort"), privacy en voorwaarden (de links in de onderregel gaan nog nergens heen). Klantportaal linkt naar het bestaande portaal.
 
 ## Opbouw
 
-- `assets/css/webpk.css`: de gedeelde stylesheet uit het canvas, ongewijzigd (alleen de fontpaden).
-- `assets/css/onderdelen.css`: wat in het canvas nog inline staat (paginaovergang bij binnenkomen). De rest zit sinds deze ronde in `webpk.css`.
-- `assets/js/webpk.js`: al het gedrag in één bestand.
-- Header, footer, actiebalk, zwevende bel/WhatsApp-knoppen en het kennismaking-offcanvas staan op elke pagina in de HTML.
+- Gewone HTML, één stylesheet en één script. Geen inline stijlen, behalve de voortgangsbalk van de kennismaking (die zet het script).
+- `assets/css/webpk.css`: tokens, basis en daarna één sectie per onderdeel (header, hero, belofte, motorkap, jaarbedrag, werkwijze, cases, actiebalk, footer, kennismaking, contact, pakketten).
+- `assets/js/webpk.js`: al het gedrag.
+- Knoppen staan als gewone tekst in de HTML (`<a class="wpk-knop">Tekst</a>`). Het script zet de letters los in een `.knop-rol` voor het rol-effect bij hover. De knop krijgt dan een `aria-label`. Zonder JS blijft het een gewone knop.
+- Header, footer, actiebalk, zwevende bel/WhatsApp-knoppen en het kennismaking-offcanvas staan op elke pagina in de HTML. In de bouw: template parts.
 - De pagina scrolt in `.pagina` (100vh, overflow auto), net als in het canvas. In de bouw: gewoon het venster laten scrollen.
+- Eén scroll-luisteraar voor de hele pagina: header klein na 8 px, actiebalk na de eerste sectie, parallax op de casefoto's.
 - Fonts: Hubot Sans (display) en Mona Sans (tekst), SIL Open Font License, zie `assets/fonts/LEESMIJ.txt`.
+
+## Breekpunten
+
+- Tot 760 px: mobiel.
+- Tot 1024 px: hamburger in plaats van het menu (het menu past daar niet naast het logo).
+- Jaarbedrag: vijf kaarten naast elkaar boven 1100 px, drie per rij tussen 761 en 1100, op mobiel swipe-kaarten.
+- Vergelijking op Pakketten: tabel boven 900 px; daaronder één kolom met een schakelaar Standaardsite / Webpk.
 
 ## Beweging
 
 - Paginaovergang: binnenkomen fade 0,5 s + opschuiven 0,8 s; weggaan fade 0,22 s bij het indrukken van een paginalink. In de bouw: View Transitions.
 - Header: sticky; na 8 px scrollen wijken de menu-items voor de hamburger, de menukaart groeit uit de knop. Sluit met Esc, de dim, of terug naar boven.
+- Knoppen: een vlak schuift schuin in, de letters rollen omhoog.
 - Hero: video op 38% dekking (mobiel 854, desktop 1280), pauzeknop rechtsonder; de kopfoto opent in 1,1 s na 0,35 s.
-- Belofte: voor-en-na van Mutekey Motors in een browservenster. Wisselt vanzelf als het in beeld is (oud 1,6 s, nieuw 2,4 s), schuine veeg van 0,7 s. Pauzeknop.
-- Motorkap: op desktop wordt de stap die het midden van het scherm passeert actief en wisselt het beeld rechts. Mobiel geen scroll-effect: stap en beeld staan om en om onder elkaar en de editorvideo speelt daar altijd, helemaal in beeld. Op desktop speelt hij alleen bij stap 3.
+- Belofte: voor-en-na van Mutekey Motors in een browservenster. Wisselt vanzelf als het in beeld is, met pauzeknop.
+- Motorkap: op desktop wordt de stap die het midden van het scherm passeert actief en wisselt het beeld rechts. Mobiel staan stap en beeld om en om onder elkaar.
+- Jaarbedrag: over de kaart "Ontwerp en bouw" gaat een glans zodra die in beeld is, om de 7 s, hooguit vier keer.
 - Werkwijze: vijf tabs, klik of pijltjes/Home/End.
-- Cases: rode pill "Bekijk case" volgt de muis (alleen met muis), parallax ±7% op de foto's.
-- Pakketten: wazige hero-video achter de kaarten; kaart 6 px omhoog bij hover.
+- Cases: rode pill "Binnenkort" volgt de muis (alleen met muis), parallax ±7% op de screenshots. Mobiel: hele screenshot, naam en labels eronder.
 - FAQ: één vraag tegelijk open.
-- Kennismaking: elke knop met `data-kennismaking` opent het offcanvas met meteen de gegevens. De pagina `/kennismaking` heeft de zes vragen; één keuze gaat meteen door, "Wat moet er beter" en "Anders" met Volgende. Zonder JS gaan de knoppen naar `kennismaking.html`.
-- Bij `prefers-reduced-motion` staat alle beweging uit; de voor-en-na staat dan stil op de nieuwe homepage.
+- Kennismaking: elke knop met `data-kennismaking` opent het offcanvas met meteen de gegevens. De pagina `/kennismaking` heeft de zes vragen. Zonder JS gaan de knoppen naar `kennismaking.html`.
+- Bij `prefers-reduced-motion` staat alle beweging uit.
 
-## Voorbeeldinhoud (nog niet echt)
+## Voorbeeldinhoud
 
-- Telefoon/WhatsApp is 06 25 12 53 59 (echt nummer, 15-12). Adres Garagestraat 12 Amersfoort en KvK 12345678 op Contact zijn ook fictief.
-- Cases: Mutekey Motors en Auto Studio Beesd zijn echte dealers; Polderweg Occasions en Occasioncentrum Kade zijn verzonnen.
+- Cases: Mutekey Motors en Auto Studio Beesd zijn echte dealers, met een screenshot van hun site.
 - Voorraadkaarten in Motorkap (auto's, prijzen, kilometers) zijn voorbeeld.
-- Er staan geen teksten tussen haken meer (15-12).
-- Formulieren versturen niets. In de bouw: één endpoint voor het offcanvas, de pagina en de footer, met een veld `bron`.
-
-## Bekend
-
-- Op 768 breed staat het hoofdmenu krap tegen het logo (de hamburger komt pas onder 760). Zelfde als in het canvas.
-- Onder de footer staat een donkere strook: de wrapper van de zwevende knoppen heeft 40 px padding. Zelfde als in het canvas.
-- Pakketten: alleen Automaat is te kiezen (geen handgeschakeld pakket meer: wij doen de aanpassingen, maar je kunt ze ook zelf doen). Automaat kost € 799 per jaar: jaarcontract, jaarlijks opzegbaar. Geen maandbedragen. Daarnaast staat een kaart "Sport+ — Binnenkort", en een uurtarief voor extra feedbackrondes staat op drie plekken (pakketkaarten, FAQ, werkwijze stap 2). De Hexon-kosten staan niet in de FAQ. Zo overgenomen uit het canvas op verzoek van Wal; nog af te stemmen met Rens.
+- Formulieren versturen niets. In de bouw: één endpoint voor het offcanvas, de pagina en de footer, met een veld `bron`. In de footer zijn naam en e-mail verplicht.

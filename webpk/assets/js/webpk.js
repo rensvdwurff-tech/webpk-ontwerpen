@@ -14,6 +14,20 @@
     return p && p.catch ? p : Promise.resolve();
   }
 
+  /* ---------- Knoppen: de tekst rolt bij hover letter voor letter omhoog. In de HTML staat gewone tekst;
+     hier komt die in losse letters in een .knop-rol. De knop houdt zijn naam via aria-label. ---------- */
+  $$('.wpk-knop').forEach(function (k) {
+    if (k.children.length || !k.textContent.trim()) return; // knoppen met een icoon blijven zoals ze zijn
+    var tekst = k.textContent.trim();
+    if (!k.hasAttribute('aria-label')) k.setAttribute('aria-label', tekst);
+    var rol = document.createElement('span');
+    rol.className = 'knop-rol';
+    rol.setAttribute('aria-hidden', 'true');
+    tekst.split('').forEach(function (l) { var s = document.createElement('span'); s.textContent = l; rol.appendChild(s); });
+    k.textContent = '';
+    k.appendChild(rol);
+  });
+
   /* ---------- Scroll: ondergrond onder de kop (44px), header klein na 8px, actiebalk na de eerste sectie, parallax ---------- */
   var kop = $('.site-kop');
   var balk = $('.actiebalk');
@@ -394,5 +408,24 @@
       else if (!e.shiftKey && a === laatste) { e.preventDefault(); eersteEl.focus(); }
     });
   });
+
+  /* ---------- Pakketten, vergelijking (mobiel): schakelaar Standaardsite / Webpk, Webpk staat standaard aan ---------- */
+  $$('.vergelijk__schakel').forEach(function (g) {
+    var knoppen = $$('button', g);
+    var kader = $('.vergelijk__kader');
+    knoppen.forEach(function (k, i) {
+      k.addEventListener('click', function () {
+        knoppen.forEach(function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+        if (kader) kader.classList.toggle('vergelijk__kader--wpk', i === 1);
+      });
+    });
+  });
+
+  /* ---------- Jaarbedrag: glans over de kaart Ontwerp en bouw zolang die in beeld is (CSS herhaalt hem hooguit 4 keer) ---------- */
+  var jaar = $('.jaar');
+  if (jaar && !stil && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { jaar.classList.toggle('jaar--glans', e[0].isIntersecting); }, { threshold: 0.4 })
+      .observe($('.jaar__item--start', jaar) || jaar);
+  }
 
 })();
